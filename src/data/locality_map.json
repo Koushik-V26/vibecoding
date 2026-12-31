@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "isSynthetic": true,
+    "disclaimer": "Qualitative nearby-locality relationships created for demonstrating alternative area suggestions in the fictional Green Services Assistant dataset. Contains no distances, travel times, or geographic coordinates."
+  },
+  "localities": {
+    "MVP Colony": {
+      "nearby": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+      "notes": "Adjacent to Seethammadhara and Dwaraka Nagar on the urban residential side, with connectivity toward Madhurawada."
+    },
+    "Seethammadhara": {
+      "nearby": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+      "notes": "Central residential neighborhood bordered by MVP Colony and Dwaraka Nagar, and linked toward Madhurawada."
+    },
+    "Madhurawada": {
+      "nearby": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+      "notes": "Northern suburban corridor paired with MVP Colony, Seethammadhara, and Pendurthi for nearby alternatives."
+    },
+    "Gajuwaka": {
+      "nearby": ["Dwaraka Nagar", "Pendurthi"],
+      "notes": "Southern commercial and residential zone linked with Dwaraka Nagar and Pendurthi for nearby alternatives."
+    },
+    "Dwaraka Nagar": {
+      "nearby": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+      "notes": "Central hub sharing adjacent corridors with MVP Colony, Seethammadhara, and Gajuwaka."
+    },
+    "Pendurthi": {
+      "nearby": ["Madhurawada", "Gajuwaka"],
+      "notes": "Outer western-northern zone paired qualitatively with Madhurawada and Gajuwaka for nearby alternatives."
+    }
+  }
+}

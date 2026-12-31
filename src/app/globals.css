@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
