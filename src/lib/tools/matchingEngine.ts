@@ -27,10 +27,12 @@ import type {
   WasteItem,
 } from "@/types/tools";
 import {
+  SCHEDULE_AVAILABILITY_LABELS,
   evaluateScheduleCompatibility,
   formatDayName,
   formatHoursSummary,
   isOpenOnDayAtTime,
+  isScheduleUnknown,
   type ScheduleEvaluation,
 } from "@/lib/utils/schedule";
 
@@ -121,6 +123,7 @@ export function getAccessibilityStatusMap(
   return {
     wheelchairAccessible: toTriState(raw?.wheelchairAccessible),
     stepFreeEntry: toTriState(raw?.stepFreeEntry),
+    accessiblePathways: toTriState(raw?.accessiblePathways),
     accessibleParking: toTriState(raw?.accessibleParking),
     accessibleRestroom: toTriState(raw?.accessibleRestroom),
     tactilePaving: toTriState(raw?.tactilePaving),
@@ -135,12 +138,7 @@ export function getAccessibilityStatusMap(
  */
 export function hasAccessibilityFlag(
   service: GreenService,
-  flag:
-    | "wheelchairAccessible"
-    | "stepFreeEntry"
-    | "accessibleRestroom"
-    | "accessibleParking"
-    | "tactilePaving"
+  flag: keyof AccessibilityStatusMap
 ): boolean {
   const statusMap = getAccessibilityStatusMap(service);
   return statusMap[flag] === "yes";
@@ -301,12 +299,7 @@ export function evaluateHardConstraints(
 
   const accessibilityChecks: Array<{
     required?: boolean;
-    field:
-      | "wheelchairAccessible"
-      | "stepFreeEntry"
-      | "accessibleRestroom"
-      | "accessibleParking"
-      | "tactilePaving";
+    field: keyof AccessibilityStatusMap;
     label: string;
   }> = [
     {
@@ -318,6 +311,11 @@ export function evaluateHardConstraints(
       required: mandatory.requireStepFreeEntry,
       field: "stepFreeEntry",
       label: "Step-free entrance",
+    },
+    {
+      required: mandatory.requireAccessiblePathways,
+      field: "accessiblePathways",
+      label: "Accessible pathways",
     },
     {
       required: mandatory.requireAccessibleRestroom,
@@ -333,6 +331,16 @@ export function evaluateHardConstraints(
       required: mandatory.requireTactilePaving,
       field: "tactilePaving",
       label: "Tactile paving",
+    },
+    {
+      required: mandatory.requireSeatingAvailable,
+      field: "seatingAvailable",
+      label: "Seating available",
+    },
+    {
+      required: mandatory.requireAssistanceAvailable,
+      field: "assistanceAvailable",
+      label: "Staff assistance available",
     },
   ];
 
@@ -360,21 +368,30 @@ export function evaluateHardConstraints(
   }
 
   // 4. Mandatory operating days (and schedule elevated to "critical").
+  const scheduleUnknown = isScheduleUnknown(service.operatingHours);
   const requiredDays: DayOfWeek[] = Array.from(
     new Set(mandatory.mustBeOpenOnDays ?? [])
   );
   if (requiredDays.length > 0) {
-    const openDays = new Set(service.operatingHours.days);
-    const missingDays = requiredDays.filter((d) => !openDays.has(d));
-    if (missingDays.length > 0) {
+    if (scheduleUnknown) {
+      isUnverified = true;
       reasonsFailed.push(
-        `Closed on required day(s): ${missingDays.map(formatDayName).join(", ")}.`
+        "Operating schedule is unknown (unverified) — excluded because specific open day(s) are required."
       );
-      reasonCategories.add("schedule_conflict");
+      reasonCategories.add("schedule_unknown");
     } else {
-      mandatoryCriteriaMet.push(
-        `Open on required day(s): ${requiredDays.map(formatDayName).join(", ")}`
-      );
+      const openDays = new Set(service.operatingHours.days);
+      const missingDays = requiredDays.filter((d) => !openDays.has(d));
+      if (missingDays.length > 0) {
+        reasonsFailed.push(
+          `Closed on required day(s): ${missingDays.map(formatDayName).join(", ")}.`
+        );
+        reasonCategories.add("schedule_conflict");
+      } else {
+        mandatoryCriteriaMet.push(
+          `Open on required day(s): ${requiredDays.map(formatDayName).join(", ")}`
+        );
+      }
     }
   }
 
@@ -388,13 +405,21 @@ export function evaluateHardConstraints(
     effectiveDaysPriority === "critical" &&
     (flex.preferredDays?.length ?? 0) > 0
   ) {
-    const openDays = new Set(service.operatingHours.days);
-    const hasPreferredDay = flex.preferredDays!.some((d) => openDays.has(d));
-    if (!hasPreferredDay) {
+    if (scheduleUnknown) {
+      isUnverified = true;
       reasonsFailed.push(
-        `Closed on your critical preferred day(s): ${flex.preferredDays!.map(formatDayName).join(", ")}.`
+        "Operating schedule is unknown (unverified) — excluded because preferred days are critical."
       );
-      reasonCategories.add("schedule_conflict");
+      reasonCategories.add("schedule_unknown");
+    } else {
+      const openDays = new Set(service.operatingHours.days);
+      const hasPreferredDay = flex.preferredDays!.some((d) => openDays.has(d));
+      if (!hasPreferredDay) {
+        reasonsFailed.push(
+          `Closed on your critical preferred day(s): ${flex.preferredDays!.map(formatDayName).join(", ")}.`
+        );
+        reasonCategories.add("schedule_conflict");
+      }
     }
   }
 
@@ -402,20 +427,28 @@ export function evaluateHardConstraints(
     effectiveHoursPriority === "critical" &&
     flex.preferredTimeWindow !== undefined
   ) {
-    const schedEval = evaluateScheduleCompatibility(
-      service.operatingHours,
-      effectiveDaysPriority === "critical" ? flex.preferredDays : undefined,
-      flex.preferredTimeWindow
-    );
-    const hasOverlap =
-      effectiveDaysPriority === "critical"
-        ? schedEval.timeMatch
-        : Object.keys(schedEval.overlapByDay).length > 0;
-    if (!hasOverlap) {
+    if (scheduleUnknown) {
+      isUnverified = true;
       reasonsFailed.push(
-        `Operating hours do not overlap your critical preferred time window (${flex.preferredTimeWindow.startTime}–${flex.preferredTimeWindow.endTime}).`
+        "Operating schedule is unknown (unverified) — excluded because preferred hours are critical."
       );
-      reasonCategories.add("schedule_conflict");
+      reasonCategories.add("schedule_unknown");
+    } else {
+      const schedEval = evaluateScheduleCompatibility(
+        service.operatingHours,
+        effectiveDaysPriority === "critical" ? flex.preferredDays : undefined,
+        flex.preferredTimeWindow
+      );
+      const hasOverlap =
+        effectiveDaysPriority === "critical"
+          ? schedEval.timeMatch
+          : Object.keys(schedEval.overlapByDay).length > 0;
+      if (!hasOverlap) {
+        reasonsFailed.push(
+          `Operating hours do not overlap your critical preferred time window (${flex.preferredTimeWindow.startTime}–${flex.preferredTimeWindow.endTime}).`
+        );
+        reasonCategories.add("schedule_conflict");
+      }
     }
   }
 
@@ -431,34 +464,42 @@ export function evaluateHardConstraints(
 
   // 5. Mandatory operating time (checked against overrides on required days, or any open day).
   if (mandatory.mustBeOpenAtTime !== undefined) {
-    const daysToCheck =
-      requiredDays.length > 0 ? requiredDays : service.operatingHours.days;
-    const isOpen =
-      requiredDays.length > 0
-        ? daysToCheck.every((d) =>
-            isOpenOnDayAtTime(
-              service.operatingHours,
-              d,
-              mandatory.mustBeOpenAtTime!
-            )
-          )
-        : daysToCheck.some((d) =>
-            isOpenOnDayAtTime(
-              service.operatingHours,
-              d,
-              mandatory.mustBeOpenAtTime!
-            )
-          );
-
-    if (!isOpen) {
+    if (scheduleUnknown) {
+      isUnverified = true;
       reasonsFailed.push(
-        `Not open at required time ${mandatory.mustBeOpenAtTime}.`
+        `Operating schedule is unknown (unverified) — cannot verify open at ${mandatory.mustBeOpenAtTime}.`
       );
-      reasonCategories.add("schedule_conflict");
+      reasonCategories.add("schedule_unknown");
     } else {
-      mandatoryCriteriaMet.push(
-        `Open at required time ${mandatory.mustBeOpenAtTime}`
-      );
+      const daysToCheck =
+        requiredDays.length > 0 ? requiredDays : service.operatingHours.days;
+      const isOpen =
+        requiredDays.length > 0
+          ? daysToCheck.every((d) =>
+              isOpenOnDayAtTime(
+                service.operatingHours,
+                d,
+                mandatory.mustBeOpenAtTime!
+              )
+            )
+          : daysToCheck.some((d) =>
+              isOpenOnDayAtTime(
+                service.operatingHours,
+                d,
+                mandatory.mustBeOpenAtTime!
+              )
+            );
+
+      if (!isOpen) {
+        reasonsFailed.push(
+          `Not open at required time ${mandatory.mustBeOpenAtTime}.`
+        );
+        reasonCategories.add("schedule_conflict");
+      } else {
+        mandatoryCriteriaMet.push(
+          `Open at required time ${mandatory.mustBeOpenAtTime}`
+        );
+      }
     }
   }
 
@@ -527,6 +568,15 @@ export function buildExcludedServiceRecord(
   context: EvaluationContext = {}
 ): ExcludedServiceRecord {
   const serviceDistance = context.distanceMap?.[service.id];
+  const scheduleAvailabilityStatus = evaluateScheduleCompatibility(
+    service.operatingHours,
+    undefined,
+    undefined
+  ).isUnknown
+    ? ("unknown_schedule" as const)
+    : hardOutcome.reasonCategories.includes("schedule_conflict")
+      ? ("closed_selected_day" as const)
+      : undefined;
   return {
     serviceId: service.id,
     serviceName: service.name,
@@ -537,6 +587,7 @@ export function buildExcludedServiceRecord(
     reasons: hardOutcome.reasonsFailed,
     accessibilityStatus: getAccessibilityStatusMap(service),
     availabilitySummary: formatHoursSummary(service.operatingHours),
+    ...(scheduleAvailabilityStatus ? { scheduleAvailabilityStatus } : {}),
     ...(serviceDistance !== undefined
       ? { simulatedDistanceKm: serviceDistance, isSimulatedDistance: true }
       : {}),
@@ -597,18 +648,15 @@ function computeAccessibilitySoftScore(
   requirements: UserServiceRequirements
 ): number | null {
   const mandatory = requirements.mandatory;
-  const requestedFlags: Array<
-    | "wheelchairAccessible"
-    | "stepFreeEntry"
-    | "accessibleRestroom"
-    | "accessibleParking"
-    | "tactilePaving"
-  > = [];
+  const requestedFlags: Array<keyof AccessibilityStatusMap> = [];
   if (mandatory.requireWheelchairAccessible) requestedFlags.push("wheelchairAccessible");
   if (mandatory.requireStepFreeEntry) requestedFlags.push("stepFreeEntry");
+  if (mandatory.requireAccessiblePathways) requestedFlags.push("accessiblePathways");
   if (mandatory.requireAccessibleRestroom) requestedFlags.push("accessibleRestroom");
   if (mandatory.requireAccessibleParking) requestedFlags.push("accessibleParking");
   if (mandatory.requireTactilePaving) requestedFlags.push("tactilePaving");
+  if (mandatory.requireSeatingAvailable) requestedFlags.push("seatingAvailable");
+  if (mandatory.requireAssistanceAvailable) requestedFlags.push("assistanceAvailable");
 
   if (requestedFlags.length === 0) return null;
 
@@ -760,14 +808,22 @@ export function computeScoreBreakdown(
   const hasPrefHours = requirements.flexible.preferredTimeWindow !== undefined;
 
   const daysScoreNorm =
-    useIndependentSchedule && hasPrefDays ? (scheduleEval.dayMatch ? 1 : 0) : null;
+    useIndependentSchedule && hasPrefDays
+      ? scheduleEval.isUnknown
+        ? 0
+        : scheduleEval.dayMatch
+          ? 1
+          : 0
+      : null;
   const hoursScoreNorm =
     useIndependentSchedule && hasPrefHours
-      ? scheduleEval.timeMatch
-        ? 1
-        : Object.keys(scheduleEval.overlapByDay).length > 0
-          ? 0.4
-          : 0
+      ? scheduleEval.isUnknown
+        ? 0
+        : scheduleEval.dayMatch
+          ? scheduleEval.timeMatch
+            ? 1
+            : 0
+          : 0 // Closed on the selected day -> hours do NOT match!
       : null;
 
   const extraEval = evaluateExtraPreferences(service, requirements);
@@ -885,12 +941,17 @@ export function computeScoreBreakdown(
       localityNormalized !== null ? Math.round(localityNormalized * 100) : null,
     scheduleScore:
       scheduleNormalized !== null ? Math.round(scheduleNormalized * 100) : null,
+    daysScore: daysScoreNorm !== null ? Math.round(daysScoreNorm * 100) : null,
+    hoursScore:
+      hoursScoreNorm !== null ? Math.round(hoursScoreNorm * 100) : null,
     accessibilityScore:
       accessibilityNormalized !== null
         ? Math.round(accessibilityNormalized * 100)
         : null,
     distanceScore:
       distanceNormalized !== null ? Math.round(distanceNormalized * 100) : null,
+    extrasScore:
+      extrasScoreNorm !== null ? Math.round(extrasScoreNorm * 100) : null,
     normalizedWeights: {
       waste: Number(wWaste.toFixed(4)),
       locality: Number(wLocality.toFixed(4)),
@@ -1103,6 +1164,9 @@ export function buildRecommendation(
         : {}),
       operatingHours: service.operatingHours,
       availabilitySummary,
+      scheduleAvailabilityStatus: scheduleEval.availabilityStatus,
+      scheduleAvailabilityLabel:
+        SCHEDULE_AVAILABILITY_LABELS[scheduleEval.availabilityStatus],
       explanation: explanationParts.join(" "),
       isSyntheticReminder: SYNTHETIC_REMINDER,
     },

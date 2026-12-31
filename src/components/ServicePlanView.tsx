@@ -79,9 +79,12 @@ export function ServicePlanView({ plan }: ServicePlanViewProps) {
                   <MapPinIcon className="h-3.5 w-3.5 text-secondary" />
                   <span>
                     {visit.locality} &middot;{" "}
-                    {visit.accessibility.wheelchairAccessible
+                    {visit.accessibility.wheelchairAccessible === true ||
+                    visit.accessibility.wheelchairAccessible === "yes"
                       ? "Wheelchair-friendly: Yes"
-                      : "Wheelchair-friendly: No"}
+                      : visit.accessibility.wheelchairAccessible === "unknown"
+                        ? "Wheelchair-friendly: Unknown (unverified)"
+                        : "Wheelchair-friendly: No"}
                   </span>
                 </p>
 

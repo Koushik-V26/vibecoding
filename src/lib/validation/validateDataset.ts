@@ -10,11 +10,11 @@ import {
   LocalityMapSchema,
 } from "@/lib/validation/schemas";
 
-export const EXPECTED_TOTAL_RECORDS = 50;
+export const EXPECTED_TOTAL_RECORDS = 70;
 export const EXPECTED_CATEGORY_COUNTS: Record<ServiceCategory, number> = {
-  recycling_point: 30,
-  composting_hub: 10,
-  park: 10,
+  recycling_point: 40,
+  composting_hub: 15,
+  park: 15,
 };
 
 export interface ValidationIssue {

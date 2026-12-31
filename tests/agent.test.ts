@@ -78,7 +78,7 @@ describe("AI Agent, Groq Tool Calling, and API Routes", () => {
     expect(healthRes.status).toBe(200);
     const healthData = await healthRes.json();
     expect(healthData.status).toBe("ok");
-    expect(healthData.dataset.totalRecords).toBe(50);
+    expect(healthData.dataset.totalRecords).toBe(70);
     expect(JSON.stringify(healthData)).not.toMatch(/gsk_|GROQ_API_KEY/i);
   });
 

@@ -52,25 +52,52 @@ export const OpeningHoursSchema = z
   .object({
     days: z
       .array(DayOfWeekSchema)
-      .min(1, "At least one operating day is required")
       .refine((days) => new Set(days).size === days.length, {
         message: "Operating days must not contain duplicates",
       }),
-    openTime: TimeStringSchema,
-    closeTime: TimeStringSchema,
+    openTime: z.union([TimeStringSchema, z.literal("")]),
+    closeTime: z.union([TimeStringSchema, z.literal("")]),
+    isUnknown: z.boolean().optional(),
     overrides: z.array(HoursWindowSchema).optional(),
     notes: z.string().min(1).optional(),
   })
   .strict()
-  .refine(
-    (data) =>
-      timeStringToMinutes(data.openTime) < timeStringToMinutes(data.closeTime),
-    {
-      message: "openTime must be strictly earlier than closeTime",
-      path: ["closeTime"],
-    }
-  )
   .superRefine((data, ctx) => {
+    if (data.isUnknown === true) {
+      return;
+    }
+    if (data.days.length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        message: "At least one operating day is required unless schedule is unknown",
+        path: ["days"],
+      });
+    }
+    if (!TIME_24H_REGEX.test(data.openTime)) {
+      ctx.addIssue({
+        code: "custom",
+        message: "openTime must be in valid 24-hour HH:MM format",
+        path: ["openTime"],
+      });
+    }
+    if (!TIME_24H_REGEX.test(data.closeTime)) {
+      ctx.addIssue({
+        code: "custom",
+        message: "closeTime must be in valid 24-hour HH:MM format",
+        path: ["closeTime"],
+      });
+    }
+    if (
+      TIME_24H_REGEX.test(data.openTime) &&
+      TIME_24H_REGEX.test(data.closeTime) &&
+      timeStringToMinutes(data.openTime) >= timeStringToMinutes(data.closeTime)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "openTime must be strictly earlier than closeTime",
+        path: ["closeTime"],
+      });
+    }
     if (!data.overrides) return;
     const baseDaySet = new Set(data.days);
     const seenOverrideDays = new Set<string>();
@@ -95,15 +122,21 @@ export const OpeningHoursSchema = z
     });
   });
 
+export const AccessibilityFlagSchema = z.union([
+  z.boolean(),
+  z.enum(["yes", "no", "unknown"]),
+]);
+
 export const AccessibilityDetailsSchema = z
   .object({
-    wheelchairAccessible: z.boolean(),
-    stepFreeEntry: z.boolean(),
-    accessibleParking: z.boolean(),
-    accessibleRestroom: z.boolean(),
-    tactilePaving: z.boolean(),
-    seatingAvailable: z.boolean(),
-    assistanceAvailable: z.boolean(),
+    wheelchairAccessible: AccessibilityFlagSchema,
+    stepFreeEntry: AccessibilityFlagSchema,
+    accessiblePathways: AccessibilityFlagSchema.optional(),
+    accessibleParking: AccessibilityFlagSchema,
+    accessibleRestroom: AccessibilityFlagSchema,
+    tactilePaving: AccessibilityFlagSchema,
+    seatingAvailable: AccessibilityFlagSchema,
+    assistanceAvailable: AccessibilityFlagSchema,
     notes: z.string().min(1).optional(),
   })
   .strict();

@@ -61,24 +61,24 @@ green-services-assistant/
 
 ## Dataset Categories & Locality Coverage
 
-`src/data/green_services.json` contains **exactly 50 synthetic service records** distributed across six Visakhapatnam localities (`MVP Colony`, `Seethammadhara`, `Madhurawada`, `Gajuwaka`, `Dwaraka Nagar`, `Pendurthi`):
+`src/data/green_services.json` contains **exactly 70 synthetic service records** distributed across six Visakhapatnam localities (`MVP Colony`, `Seethammadhara`, `Madhurawada`, `Gajuwaka`, `Dwaraka Nagar`, `Pendurthi`):
 
 | Category | Count | ID Prefix | Category-Specific Fields |
 | :--- | :---: | :---: | :--- |
-| Recycling Points | 30 | `REC-001` – `REC-030` | `acceptedMaterials`, `dropOffType`, `requiresSorting`, `bulkDropOffAvailable` |
-| Composting Hubs | 10 | `CMP-001` – `CMP-010` | `acceptedOrganicWaste`, `compostingMethod`, `dropOffType`, `requiresPreSegregation` |
-| Public Parks | 10 | `PRK-001` – `PRK-010` | `amenities`, `facilities`, `shadedAreas`, `trailSurface`, `familyFriendly`, `entryFeeType` |
-| **Total** | **50** | — | — |
+| Recycling Points | 40 | `REC-001` – `REC-040` | `acceptedMaterials`, `dropOffType`, `requiresSorting`, `bulkDropOffAvailable` |
+| Composting Hubs | 15 | `CMP-001` – `CMP-015` | `acceptedOrganicWaste`, `compostingMethod`, `dropOffType`, `requiresPreSegregation` |
+| Public Parks | 15 | `PRK-001` – `PRK-015` | `amenities`, `facilities`, `shadedAreas`, `trailSurface`, `familyFriendly`, `entryFeeType` |
+| **Total** | **70** | — | — |
 
 | Locality | Recycling Points | Composting Hubs | Public Parks | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| MVP Colony | 5 | 2 | 2 | 9 |
-| Seethammadhara | 5 | 2 | 2 | 9 |
-| Madhurawada | 5 | 2 | 2 | 9 |
-| Gajuwaka | 5 | 2 | 1 | 8 |
-| Dwaraka Nagar | 5 | 1 | 2 | 8 |
-| Pendurthi | 5 | 1 | 1 | 7 |
-| **Total** | **30** | **10** | **10** | **50** |
+| MVP Colony | 7 | 3 | 3 | 13 |
+| Seethammadhara | 7 | 3 | 3 | 13 |
+| Madhurawada | 7 | 3 | 3 | 13 |
+| Gajuwaka | 6 | 3 | 2 | 11 |
+| Dwaraka Nagar | 7 | 2 | 2 | 11 |
+| Pendurthi | 6 | 1 | 2 | 9 |
+| **Total** | **40** | **15** | **15** | **70** |
 
 `src/data/locality_map.json` defines symmetric, qualitative nearby-locality relationships across all six areas to support nearby-area alternatives in later phases without inventing distances, travel times, or coordinates.
 

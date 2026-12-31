@@ -4,15 +4,28 @@
     "name": "MVP EcoSort Dry-Waste Point (Demo)",
     "category": "recycling_point",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional neighborhood dry-waste drop-off kiosk designed for everyday paper, cardboard, and beverage container sorting. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:00",
       "closeTime": "18:00",
       "overrides": [
         {
-          "days": ["saturday"],
+          "days": [
+            "saturday"
+          ],
           "openTime": "09:00",
           "closeTime": "15:00",
           "label": "Saturday shorter intake"
@@ -32,7 +45,14 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "cardboard", "plastic_pet", "plastic_hdpe", "aluminum_cans", "steel_cans"],
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_pet",
+      "plastic_hdpe",
+      "aluminum_cans",
+      "steel_cans"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -43,10 +63,21 @@
     "name": "Coastal Breeze E-Waste & Battery Station (Demo)",
     "category": "recycling_point",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional small-electronics and household battery collection desk serving nearby residential blocks. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "10:00",
       "closeTime": "19:00",
       "notes": "Closed on Mondays."
@@ -63,7 +94,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "metal_scrap"],
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl",
+      "metal_scrap"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": true,
@@ -74,10 +110,22 @@
     "name": "Shoreline ReLoop Self-Service Bins (Demo)",
     "category": "recycling_point",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional unstaffed multi-compartment recycling bank for glass bottles, textiles, and clean plastics. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:30",
       "closeTime": "21:00"
     },
@@ -93,7 +141,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["glass", "plastic_pet", "textiles", "paper"],
+    "acceptedMaterials": [
+      "glass",
+      "plastic_pet",
+      "textiles",
+      "paper"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -104,10 +157,21 @@
     "name": "Seethammadhara GreenBin Hub (Demo)",
     "category": "recycling_point",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional community dry-recycling exchange offering guided sorting for households. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "07:30",
       "closeTime": "18:30"
     },
@@ -123,7 +187,14 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "cardboard", "plastic_pet", "plastic_hdpe", "glass", "aluminum_cans"],
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_pet",
+      "plastic_hdpe",
+      "glass",
+      "aluminum_cans"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -134,10 +205,20 @@
     "name": "Hillview Textile & Paper Exchange (Demo)",
     "category": "recycling_point",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional reuse-focused collection stall concentrating on clean clothing, books, cardboard, and office paper. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:30",
       "closeTime": "17:30"
     },
@@ -153,7 +234,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["textiles", "paper", "cardboard", "steel_cans"],
+    "acceptedMaterials": [
+      "textiles",
+      "paper",
+      "cardboard",
+      "steel_cans"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -164,10 +250,18 @@
     "name": "North Ridge Safe E-Cycle Drop (Demo)",
     "category": "recycling_point",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional weekend-friendly drop-off booth for chargers, cables, batteries, and metal offcuts. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["friday", "saturday", "sunday"],
+      "days": [
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:00",
       "closeTime": "16:30"
     },
@@ -183,7 +277,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "metal_scrap", "aluminum_cans"],
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl",
+      "metal_scrap",
+      "aluminum_cans"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -194,15 +294,29 @@
     "name": "Madhurawada Civic Recovery Point (Demo)",
     "category": "recycling_point",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional multi-stream recovery center accepting household recyclables and bulk cardboard drop-offs. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "08:00",
       "closeTime": "19:30",
       "overrides": [
         {
-          "days": ["sunday"],
+          "days": [
+            "sunday"
+          ],
           "openTime": "09:00",
           "closeTime": "14:00",
           "label": "Sunday morning window"
@@ -221,7 +335,16 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "cardboard", "plastic_pet", "plastic_hdpe", "glass", "aluminum_cans", "steel_cans", "metal_scrap"],
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_pet",
+      "plastic_hdpe",
+      "glass",
+      "aluminum_cans",
+      "steel_cans",
+      "metal_scrap"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -232,10 +355,20 @@
     "name": "IT Corridor E-Waste Locker (Demo)",
     "category": "recycling_point",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional self-service deposit cabinet for obsolete gadgets, batteries, and compact lamps. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
       "openTime": "08:30",
       "closeTime": "20:00"
     },
@@ -251,7 +384,11 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl"],
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -262,10 +399,19 @@
     "name": "Palm Grove Plastic & Glass Bank (Demo)",
     "category": "recycling_point",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional neighborhood kiosk dedicated to rigid plastics, beverage glass, and household textiles. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "thursday", "saturday", "sunday"],
+      "days": [
+        "tuesday",
+        "thursday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "07:00",
       "closeTime": "16:00"
     },
@@ -281,7 +427,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["plastic_pet", "plastic_hdpe", "glass", "textiles"],
+    "acceptedMaterials": [
+      "plastic_pet",
+      "plastic_hdpe",
+      "glass",
+      "textiles"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -292,10 +443,20 @@
     "name": "Gajuwaka Metal & Carton Recovery Depot (Demo)",
     "category": "recycling_point",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional bulk-capable recycling depot focused on metal scrap, cans, corrugated boxes, and rigid plastics. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:00",
       "closeTime": "18:00"
     },
@@ -311,7 +472,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["metal_scrap", "aluminum_cans", "steel_cans", "cardboard", "plastic_hdpe"],
+    "acceptedMaterials": [
+      "metal_scrap",
+      "aluminum_cans",
+      "steel_cans",
+      "cardboard",
+      "plastic_hdpe"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -322,10 +489,19 @@
     "name": "Southside Clean-Stream Corner (Demo)",
     "category": "recycling_point",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional compact drop-off point for paper, PET bottles, batteries, and everyday e-waste accessories. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "wednesday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "wednesday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:00",
       "closeTime": "17:00"
     },
@@ -341,7 +517,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "plastic_pet", "batteries", "e_waste"],
+    "acceptedMaterials": [
+      "paper",
+      "plastic_pet",
+      "batteries",
+      "e_waste"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -352,15 +533,29 @@
     "name": "Dwaraka Central Reclaim Station (Demo)",
     "category": "recycling_point",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional centrally located dry-waste and e-waste station offering accessible intake seven days a week. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "08:00",
       "closeTime": "20:00",
       "overrides": [
         {
-          "days": ["sunday"],
+          "days": [
+            "sunday"
+          ],
           "openTime": "10:00",
           "closeTime": "16:00",
           "label": "Sunday reduced hours"
@@ -379,7 +574,16 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "cardboard", "plastic_pet", "glass", "aluminum_cans", "e_waste", "batteries", "bulbs_cfl"],
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_pet",
+      "glass",
+      "aluminum_cans",
+      "e_waste",
+      "batteries",
+      "bulbs_cfl"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": true,
@@ -390,10 +594,20 @@
     "name": "Central Plaza Fabric & Bottle Drop (Demo)",
     "category": "recycling_point",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional pedestrian drop-off kiosk accepting clean garments, glass containers, and beverage cans. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "10:00",
       "closeTime": "18:30"
     },
@@ -409,7 +623,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["textiles", "glass", "plastic_pet", "aluminum_cans"],
+    "acceptedMaterials": [
+      "textiles",
+      "glass",
+      "plastic_pet",
+      "aluminum_cans"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -420,10 +639,20 @@
     "name": "Pendurthi GreenCycle Shed (Demo)",
     "category": "recycling_point",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional neighborhood recycling shed collecting paper, cartons, metal scrap, and household plastics. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "07:30",
       "closeTime": "17:00"
     },
@@ -439,7 +668,14 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "cardboard", "plastic_pet", "plastic_hdpe", "steel_cans", "metal_scrap"],
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_pet",
+      "plastic_hdpe",
+      "steel_cans",
+      "metal_scrap"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -450,10 +686,18 @@
     "name": "West Corridor Safe-Lamp & Tech Drop (Demo)",
     "category": "recycling_point",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional small-scale collection booth for household bulbs, batteries, textiles, and broken electronics. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:30",
       "closeTime": "16:00"
     },
@@ -469,7 +713,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "textiles"],
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl",
+      "textiles"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -480,15 +729,30 @@
     "name": "MVP Leaf & Kitchen Compost Yard (Demo)",
     "category": "composting_hub",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional community aerobic composting yard accepting segregated kitchen scraps and dry garden leaves. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:30",
       "closeTime": "11:30",
       "overrides": [
         {
-          "days": ["saturday", "sunday"],
+          "days": [
+            "saturday",
+            "sunday"
+          ],
           "openTime": "07:00",
           "closeTime": "12:30",
           "label": "Weekend extended morning intake"
@@ -507,7 +771,15 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["kitchen_scraps", "vegetable_peels", "fruit_waste", "coffee_grounds", "tea_leaves", "dry_leaves", "eggshells"],
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "vegetable_peels",
+      "fruit_waste",
+      "coffee_grounds",
+      "tea_leaves",
+      "dry_leaves",
+      "eggshells"
+    ],
     "compostingMethod": "aerobic_pit",
     "dropOffType": "staffed_drop_off",
     "requiresPreSegregation": true,
@@ -518,10 +790,18 @@
     "name": "Colony Vermi-Care Garden Hub (Demo)",
     "category": "composting_hub",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional compact vermicomposting unit welcoming morning drop-offs of raw produce scraps and shredded paper. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "thursday", "saturday"],
+      "days": [
+        "tuesday",
+        "thursday",
+        "saturday"
+      ],
       "openTime": "07:00",
       "closeTime": "12:00"
     },
@@ -537,7 +817,14 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["vegetable_peels", "fruit_waste", "coffee_grounds", "tea_leaves", "shredded_paper", "eggshells"],
+    "acceptedOrganicWaste": [
+      "vegetable_peels",
+      "fruit_waste",
+      "coffee_grounds",
+      "tea_leaves",
+      "shredded_paper",
+      "eggshells"
+    ],
     "compostingMethod": "vermicomposting",
     "dropOffType": "scheduled_intake",
     "requiresPreSegregation": true,
@@ -548,10 +835,21 @@
     "name": "Seethammadhara SoilCraft Tumbler Hub (Demo)",
     "category": "composting_hub",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional neighborhood tumbler-composting station offering clean daytime drop-off bins for home gardeners. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "07:00",
       "closeTime": "17:30"
     },
@@ -567,7 +865,15 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["kitchen_scraps", "vegetable_peels", "fruit_waste", "coffee_grounds", "tea_leaves", "garden_trimmings", "dry_leaves"],
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "vegetable_peels",
+      "fruit_waste",
+      "coffee_grounds",
+      "tea_leaves",
+      "garden_trimmings",
+      "dry_leaves"
+    ],
     "compostingMethod": "tumbler",
     "dropOffType": "staffed_drop_off",
     "requiresPreSegregation": true,
@@ -578,10 +884,20 @@
     "name": "Slope Terrace Dry-Leaf Pit (Demo)",
     "category": "composting_hub",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional self-service leaf and yard-waste composting enclosure accepting garden trimmings and coconut shells. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "wednesday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "wednesday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:00",
       "closeTime": "18:00"
     },
@@ -597,7 +913,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["garden_trimmings", "dry_leaves", "coconut_shells", "shredded_paper"],
+    "acceptedOrganicWaste": [
+      "garden_trimmings",
+      "dry_leaves",
+      "coconut_shells",
+      "shredded_paper"
+    ],
     "compostingMethod": "aerobic_pit",
     "dropOffType": "self_service_bin",
     "requiresPreSegregation": true,
@@ -608,15 +929,29 @@
     "name": "Madhurawada Community Windrow Hub (Demo)",
     "category": "composting_hub",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional larger-capacity community windrow hub processing residential food scraps and seasonal yard waste. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "07:00",
       "closeTime": "18:00",
       "overrides": [
         {
-          "days": ["sunday"],
+          "days": [
+            "sunday"
+          ],
           "openTime": "08:00",
           "closeTime": "13:00",
           "label": "Sunday morning drop-off"
@@ -635,7 +970,16 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["kitchen_scraps", "vegetable_peels", "fruit_waste", "garden_trimmings", "dry_leaves", "coconut_shells", "eggshells", "coffee_grounds"],
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "vegetable_peels",
+      "fruit_waste",
+      "garden_trimmings",
+      "dry_leaves",
+      "coconut_shells",
+      "eggshells",
+      "coffee_grounds"
+    ],
     "compostingMethod": "community_windrow",
     "dropOffType": "staffed_drop_off",
     "requiresPreSegregation": true,
@@ -646,10 +990,20 @@
     "name": "BreezeLane Home-Compost Drop (Demo)",
     "category": "composting_hub",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional self-service morning intake bin bank for apartment residents composting tea leaves and peels. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
       "openTime": "06:30",
       "closeTime": "11:00"
     },
@@ -665,7 +1019,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["vegetable_peels", "fruit_waste", "tea_leaves", "coffee_grounds", "shredded_paper"],
+    "acceptedOrganicWaste": [
+      "vegetable_peels",
+      "fruit_waste",
+      "tea_leaves",
+      "coffee_grounds",
+      "shredded_paper"
+    ],
     "compostingMethod": "tumbler",
     "dropOffType": "self_service_bin",
     "requiresPreSegregation": true,
@@ -676,10 +1036,20 @@
     "name": "Gajuwaka EarthCycle Pit Hub (Demo)",
     "category": "composting_hub",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional community organic intake site transforming household food waste and garden clippings into soil conditioner. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "07:30",
       "closeTime": "14:00"
     },
@@ -695,7 +1065,14 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["kitchen_scraps", "vegetable_peels", "fruit_waste", "garden_trimmings", "dry_leaves", "eggshells"],
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "vegetable_peels",
+      "fruit_waste",
+      "garden_trimmings",
+      "dry_leaves",
+      "eggshells"
+    ],
     "compostingMethod": "aerobic_pit",
     "dropOffType": "staffed_drop_off",
     "requiresPreSegregation": true,
@@ -706,10 +1083,17 @@
     "name": "South Garden Vermi Bench (Demo)",
     "category": "composting_hub",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional small-batch vermicomposting corner operating on select days for pre-sorted organic scraps. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["wednesday", "saturday", "sunday"],
+      "days": [
+        "wednesday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "08:00",
       "closeTime": "13:00"
     },
@@ -725,7 +1109,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["vegetable_peels", "coffee_grounds", "tea_leaves", "eggshells", "shredded_paper"],
+    "acceptedOrganicWaste": [
+      "vegetable_peels",
+      "coffee_grounds",
+      "tea_leaves",
+      "eggshells",
+      "shredded_paper"
+    ],
     "compostingMethod": "vermicomposting",
     "dropOffType": "scheduled_intake",
     "requiresPreSegregation": true,
@@ -736,10 +1126,22 @@
     "name": "Dwaraka Urban Composting Kiosk (Demo)",
     "category": "composting_hub",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional compact central composting station offering wheelchair-accessible drop-off for apartment households. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "07:00",
       "closeTime": "19:00"
     },
@@ -755,7 +1157,15 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["kitchen_scraps", "vegetable_peels", "fruit_waste", "coffee_grounds", "tea_leaves", "eggshells", "shredded_paper"],
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "vegetable_peels",
+      "fruit_waste",
+      "coffee_grounds",
+      "tea_leaves",
+      "eggshells",
+      "shredded_paper"
+    ],
     "compostingMethod": "tumbler",
     "dropOffType": "staffed_drop_off",
     "requiresPreSegregation": true,
@@ -766,10 +1176,20 @@
     "name": "Pendurthi GreenSoil Windrow Park (Demo)",
     "category": "composting_hub",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional neighborhood composting yard welcoming yard leaves, coconut shells, and household kitchen scraps. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "06:30",
       "closeTime": "15:30"
     },
@@ -785,7 +1205,14 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedOrganicWaste": ["kitchen_scraps", "vegetable_peels", "fruit_waste", "garden_trimmings", "dry_leaves", "coconut_shells"],
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "vegetable_peels",
+      "fruit_waste",
+      "garden_trimmings",
+      "dry_leaves",
+      "coconut_shells"
+    ],
     "compostingMethod": "community_windrow",
     "dropOffType": "staffed_drop_off",
     "requiresPreSegregation": true,
@@ -796,10 +1223,22 @@
     "name": "MVP Banyan Harmony Park (Demo)",
     "category": "park",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional shaded neighborhood park designed with continuous paved loops, accessible restrooms, and quiet seating alcoves. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "05:30",
       "closeTime": "20:30"
     },
@@ -815,8 +1254,25 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["walking_track", "benches", "shaded_seating", "drinking_water", "restrooms", "senior_zone", "lighting", "sensory_garden"],
-    "facilities": ["paved_pathways", "ramp_access", "public_toilets", "waste_segregation_bins", "tactile_guide_strips", "parking_zone", "water_refill_station"],
+    "amenities": [
+      "walking_track",
+      "benches",
+      "shaded_seating",
+      "drinking_water",
+      "restrooms",
+      "senior_zone",
+      "lighting",
+      "sensory_garden"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "waste_segregation_bins",
+      "tactile_guide_strips",
+      "parking_zone",
+      "water_refill_station"
+    ],
     "shadedAreas": true,
     "trailSurface": "paved",
     "familyFriendly": true,
@@ -827,10 +1283,22 @@
     "name": "Sea Breeze Family Lawn (Demo)",
     "category": "park",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional casual evening park with open lawns, a children play zone, and outdoor fitness equipment. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:00",
       "closeTime": "21:00"
     },
@@ -846,8 +1314,19 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["lawn_area", "children_play_area", "open_gym", "benches", "lighting", "bicycle_rack"],
-    "facilities": ["waste_segregation_bins", "shelter_pavilion", "water_refill_station"],
+    "amenities": [
+      "lawn_area",
+      "children_play_area",
+      "open_gym",
+      "benches",
+      "lighting",
+      "bicycle_rack"
+    ],
+    "facilities": [
+      "waste_segregation_bins",
+      "shelter_pavilion",
+      "water_refill_station"
+    ],
     "shadedAreas": false,
     "trailSurface": "mixed",
     "familyFriendly": true,
@@ -858,10 +1337,22 @@
     "name": "Seethammadhara Canopy Walk Park (Demo)",
     "category": "park",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional tree-lined walking park offering cool morning shade, smooth concrete tracks, and resting gazebos. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "05:00",
       "closeTime": "20:00"
     },
@@ -877,8 +1368,24 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["walking_track", "shaded_seating", "benches", "gazebo", "drinking_water", "restrooms", "senior_zone", "lighting"],
-    "facilities": ["paved_pathways", "ramp_access", "public_toilets", "shelter_pavilion", "waste_segregation_bins", "parking_zone"],
+    "amenities": [
+      "walking_track",
+      "shaded_seating",
+      "benches",
+      "gazebo",
+      "drinking_water",
+      "restrooms",
+      "senior_zone",
+      "lighting"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "shelter_pavilion",
+      "waste_segregation_bins",
+      "parking_zone"
+    ],
     "shadedAreas": true,
     "trailSurface": "paved",
     "familyFriendly": true,
@@ -889,10 +1396,21 @@
     "name": "Terrace Butterfly Pocket Garden (Demo)",
     "category": "park",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional hillside pollinator garden featuring native planting beds and rustic gravel footpaths. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:30",
       "closeTime": "18:30",
       "notes": "Closed on Mondays for garden maintenance."
@@ -909,8 +1427,16 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["butterfly_garden", "benches", "shaded_seating", "drinking_water"],
-    "facilities": ["waste_segregation_bins", "shelter_pavilion"],
+    "amenities": [
+      "butterfly_garden",
+      "benches",
+      "shaded_seating",
+      "drinking_water"
+    ],
+    "facilities": [
+      "waste_segregation_bins",
+      "shelter_pavilion"
+    ],
     "shadedAreas": true,
     "trailSurface": "gravel",
     "familyFriendly": true,
@@ -921,10 +1447,22 @@
     "name": "Madhurawada Inclusive Meadow Park (Demo)",
     "category": "park",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional accessible green space combining a smooth fitness loop, sensory planting corner, and family picnic lawn. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "05:30",
       "closeTime": "20:30"
     },
@@ -940,8 +1478,28 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["walking_track", "sensory_garden", "children_play_area", "open_gym", "shaded_seating", "benches", "drinking_water", "restrooms", "bicycle_rack", "lighting"],
-    "facilities": ["paved_pathways", "ramp_access", "public_toilets", "tactile_guide_strips", "help_desk", "first_aid_point", "parking_zone", "waste_segregation_bins"],
+    "amenities": [
+      "walking_track",
+      "sensory_garden",
+      "children_play_area",
+      "open_gym",
+      "shaded_seating",
+      "benches",
+      "drinking_water",
+      "restrooms",
+      "bicycle_rack",
+      "lighting"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "tactile_guide_strips",
+      "help_desk",
+      "first_aid_point",
+      "parking_zone",
+      "waste_segregation_bins"
+    ],
     "shadedAreas": true,
     "trailSurface": "paved",
     "familyFriendly": true,
@@ -952,10 +1510,22 @@
     "name": "Suburban Sunrise Track (Demo)",
     "category": "park",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional neighborhood jogging loop with minimal tree cover, open grass areas, and basic seating. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "05:00",
       "closeTime": "19:30"
     },
@@ -971,8 +1541,17 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["walking_track", "lawn_area", "benches", "open_gym", "lighting"],
-    "facilities": ["parking_zone", "waste_segregation_bins"],
+    "amenities": [
+      "walking_track",
+      "lawn_area",
+      "benches",
+      "open_gym",
+      "lighting"
+    ],
+    "facilities": [
+      "parking_zone",
+      "waste_segregation_bins"
+    ],
     "shadedAreas": false,
     "trailSurface": "natural_soil",
     "familyFriendly": true,
@@ -983,10 +1562,21 @@
     "name": "Gajuwaka Civic Green Courtyard (Demo)",
     "category": "park",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional accessible town park featuring shaded gazebos, paved walking paths, and a senior rest zone. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:00",
       "closeTime": "20:00"
     },
@@ -1002,8 +1592,25 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["walking_track", "shaded_seating", "benches", "gazebo", "senior_zone", "children_play_area", "drinking_water", "restrooms", "lighting"],
-    "facilities": ["paved_pathways", "ramp_access", "public_toilets", "parking_zone", "shelter_pavilion", "waste_segregation_bins"],
+    "amenities": [
+      "walking_track",
+      "shaded_seating",
+      "benches",
+      "gazebo",
+      "senior_zone",
+      "children_play_area",
+      "drinking_water",
+      "restrooms",
+      "lighting"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "parking_zone",
+      "shelter_pavilion",
+      "waste_segregation_bins"
+    ],
     "shadedAreas": true,
     "trailSurface": "paved",
     "familyFriendly": true,
@@ -1014,10 +1621,22 @@
     "name": "Dwaraka Transit Oasis Park (Demo)",
     "category": "park",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional compact urban pocket park offering shaded benches, tactile paving, and barrier-free access. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:00",
       "closeTime": "21:00"
     },
@@ -1033,8 +1652,23 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["benches", "shaded_seating", "drinking_water", "restrooms", "senior_zone", "lighting", "walking_track"],
-    "facilities": ["paved_pathways", "ramp_access", "public_toilets", "tactile_guide_strips", "water_refill_station", "waste_segregation_bins"],
+    "amenities": [
+      "benches",
+      "shaded_seating",
+      "drinking_water",
+      "restrooms",
+      "senior_zone",
+      "lighting",
+      "walking_track"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "tactile_guide_strips",
+      "water_refill_station",
+      "waste_segregation_bins"
+    ],
     "shadedAreas": true,
     "trailSurface": "paved",
     "familyFriendly": true,
@@ -1045,15 +1679,30 @@
     "name": "Central Plaza Play & Lawn (Demo)",
     "category": "park",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional small neighborhood playfield and lawn open during morning and evening sessions. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "06:00",
       "closeTime": "19:30",
       "overrides": [
         {
-          "days": ["saturday", "sunday"],
+          "days": [
+            "saturday",
+            "sunday"
+          ],
           "openTime": "06:00",
           "closeTime": "21:00",
           "label": "Extended weekend evening hours"
@@ -1072,8 +1721,17 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["children_play_area", "lawn_area", "benches", "lighting", "bicycle_rack"],
-    "facilities": ["waste_segregation_bins", "shelter_pavilion"],
+    "amenities": [
+      "children_play_area",
+      "lawn_area",
+      "benches",
+      "lighting",
+      "bicycle_rack"
+    ],
+    "facilities": [
+      "waste_segregation_bins",
+      "shelter_pavilion"
+    ],
     "shadedAreas": false,
     "trailSurface": "mixed",
     "familyFriendly": true,
@@ -1084,10 +1742,21 @@
     "name": "Pendurthi Shade Grove Park (Demo)",
     "category": "park",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional calm community grove with mature tree canopy, paved walking ring, and accessible resting areas. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "05:30",
       "closeTime": "19:30"
     },
@@ -1103,8 +1772,25 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "amenities": ["walking_track", "shaded_seating", "benches", "lawn_area", "butterfly_garden", "drinking_water", "restrooms", "children_play_area"],
-    "facilities": ["paved_pathways", "ramp_access", "public_toilets", "parking_zone", "water_refill_station", "waste_segregation_bins", "first_aid_point"],
+    "amenities": [
+      "walking_track",
+      "shaded_seating",
+      "benches",
+      "lawn_area",
+      "butterfly_garden",
+      "drinking_water",
+      "restrooms",
+      "children_play_area"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "parking_zone",
+      "water_refill_station",
+      "waste_segregation_bins",
+      "first_aid_point"
+    ],
     "shadedAreas": true,
     "trailSurface": "paved",
     "familyFriendly": true,
@@ -1115,10 +1801,21 @@
     "name": "Bayfront Glass & Carton Drop (Demo)",
     "category": "recycling_point",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional neighborhood self-service station accepting clean glass bottles, flattened cardboard, PET bottles, and beverage cans. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:30",
       "closeTime": "17:30",
       "notes": "Closed on Sundays."
@@ -1135,7 +1832,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["glass", "cardboard", "plastic_pet", "aluminum_cans"],
+    "acceptedMaterials": [
+      "glass",
+      "cardboard",
+      "plastic_pet",
+      "aluminum_cans"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -1146,10 +1848,21 @@
     "name": "Sector Loop Paper & Can Bank (Demo)",
     "category": "recycling_point",
     "locality": "MVP Colony",
-    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional hybrid collection booth for household paper, cardboard, rigid HDPE containers, steel cans, and clean textiles. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:00",
       "closeTime": "18:00",
       "notes": "Closed on Mondays."
@@ -1166,7 +1879,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "cardboard", "plastic_hdpe", "steel_cans", "textiles"],
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_hdpe",
+      "steel_cans",
+      "textiles"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -1177,10 +1896,21 @@
     "name": "Bulk Cardboard & Metal Yard (Demo)",
     "category": "recycling_point",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional bulk-friendly recovery yard for corrugated cartons, metal scrap, beverage cans, and rigid HDPE plastics. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "07:30",
       "closeTime": "17:30",
       "notes": "Closed on Sundays."
@@ -1197,7 +1927,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["cardboard", "metal_scrap", "steel_cans", "aluminum_cans", "plastic_hdpe"],
+    "acceptedMaterials": [
+      "cardboard",
+      "metal_scrap",
+      "steel_cans",
+      "aluminum_cans",
+      "plastic_hdpe"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -1208,10 +1944,20 @@
     "name": "Ridgeview Glass & Battery Kiosk (Demo)",
     "category": "recycling_point",
     "locality": "Seethammadhara",
-    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
     "description": "Fictional weekday collection desk handling household glass, batteries, compact lamps, and small electronics. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
       "openTime": "10:00",
       "closeTime": "18:30",
       "notes": "Open weekdays only."
@@ -1228,7 +1974,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["glass", "batteries", "e_waste", "bulbs_cfl"],
+    "acceptedMaterials": [
+      "glass",
+      "batteries",
+      "e_waste",
+      "bulbs_cfl"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -1239,10 +1990,20 @@
     "name": "Textile Reuse Point (Demo)",
     "category": "recycling_point",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional staffed drop-off booth dedicated to clean reusable clothing, paper, and household cartons. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:00",
       "closeTime": "17:00",
       "notes": "Closed Mondays and Tuesdays."
@@ -1259,7 +2020,11 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["textiles", "paper", "cardboard"],
+    "acceptedMaterials": [
+      "textiles",
+      "paper",
+      "cardboard"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -1270,10 +2035,21 @@
     "name": "Northshore Metal & Lamp Drop (Demo)",
     "category": "recycling_point",
     "locality": "Madhurawada",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
     "description": "Fictional unstaffed deposit bay accepting household metal offcuts, cans, batteries, and compact fluorescent bulbs. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:00",
       "closeTime": "18:30"
     },
@@ -1289,7 +2065,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["metal_scrap", "bulbs_cfl", "batteries", "steel_cans", "aluminum_cans"],
+    "acceptedMaterials": [
+      "metal_scrap",
+      "bulbs_cfl",
+      "batteries",
+      "steel_cans",
+      "aluminum_cans"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -1300,10 +2082,20 @@
     "name": "Glass & Bottle Hub (Demo)",
     "category": "recycling_point",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional fully accessible recycling counter adding glass bottle, clean paper, and rigid plastic recovery in Gajuwaka. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:00",
       "closeTime": "18:00"
     },
@@ -1319,7 +2111,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["glass", "plastic_pet", "plastic_hdpe", "paper"],
+    "acceptedMaterials": [
+      "glass",
+      "plastic_pet",
+      "plastic_hdpe",
+      "paper"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -1330,10 +2127,19 @@
     "name": "Harborline E-Waste & Lamp Station (Demo)",
     "category": "recycling_point",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional weekday electronics, battery, bulb, and small metal scrap collection desk. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
       "openTime": "09:30",
       "closeTime": "18:30",
       "notes": "Closed Saturdays and Sundays."
@@ -1350,7 +2156,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "metal_scrap"],
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl",
+      "metal_scrap"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -1361,10 +2172,20 @@
     "name": "Industrial Belt Textile & Carton Bin (Demo)",
     "category": "recycling_point",
     "locality": "Gajuwaka",
-    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
     "description": "Fictional self-service dry-stream kiosk handling textiles, flattened cardboard, paper, and steel cans. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "08:30",
       "closeTime": "16:30"
     },
@@ -1380,7 +2201,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["textiles", "cardboard", "paper", "steel_cans"],
+    "acceptedMaterials": [
+      "textiles",
+      "cardboard",
+      "paper",
+      "steel_cans"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -1391,10 +2217,21 @@
     "name": "Rigid Plastic & Metal Hub (Demo)",
     "category": "recycling_point",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional accessible bulk drop-off center expanding HDPE plastic, steel can, and metal scrap recycling in Dwaraka Nagar. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:00",
       "closeTime": "19:00"
     },
@@ -1410,7 +2247,13 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["plastic_hdpe", "steel_cans", "metal_scrap", "aluminum_cans", "cardboard"],
+    "acceptedMaterials": [
+      "plastic_hdpe",
+      "steel_cans",
+      "metal_scrap",
+      "aluminum_cans",
+      "cardboard"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
@@ -1421,15 +2264,29 @@
     "name": "Battery & Lamp Locker (Demo)",
     "category": "recycling_point",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional daily self-service locker for household batteries, compact fluorescent lamps, and small e-waste accessories. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "07:30",
       "closeTime": "20:00",
       "overrides": [
         {
-          "days": ["sunday"],
+          "days": [
+            "sunday"
+          ],
           "openTime": "10:00",
           "closeTime": "15:00",
           "label": "Sunday shorter window"
@@ -1448,7 +2305,11 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["batteries", "bulbs_cfl", "e_waste"],
+    "acceptedMaterials": [
+      "batteries",
+      "bulbs_cfl",
+      "e_waste"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -1459,10 +2320,20 @@
     "name": "Midtown Paper & Glass Corner (Demo)",
     "category": "recycling_point",
     "locality": "Dwaraka Nagar",
-    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
     "description": "Fictional staffed drop-off booth welcoming clean office paper, glass containers, PET bottles, and dry textiles. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "09:00",
       "closeTime": "17:30"
     },
@@ -1478,7 +2349,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["paper", "glass", "plastic_pet", "textiles"],
+    "acceptedMaterials": [
+      "paper",
+      "glass",
+      "plastic_pet",
+      "textiles"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -1489,10 +2365,20 @@
     "name": "Glass & Can Collection Point (Demo)",
     "category": "recycling_point",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional accessible hybrid station adding beverage glass and aluminum can collection in Pendurthi. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
       "openTime": "08:00",
       "closeTime": "17:30"
     },
@@ -1508,7 +2394,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["glass", "aluminum_cans", "plastic_pet", "cardboard"],
+    "acceptedMaterials": [
+      "glass",
+      "aluminum_cans",
+      "plastic_pet",
+      "cardboard"
+    ],
     "dropOffType": "hybrid",
     "requiresSorting": true,
     "bulkDropOffAvailable": false,
@@ -1519,10 +2410,20 @@
     "name": "Valley Edge Battery & E-Waste Counter (Demo)",
     "category": "recycling_point",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional staffed drop-off desk handling obsolete small electronics, batteries, fluorescent bulbs, and metal scrap. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
       "openTime": "09:00",
       "closeTime": "16:30"
     },
@@ -1538,7 +2439,12 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "metal_scrap"],
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl",
+      "metal_scrap"
+    ],
     "dropOffType": "staffed_counter",
     "requiresSorting": false,
     "bulkDropOffAvailable": false,
@@ -1549,10 +2455,19 @@
     "name": "Outer Ring Textile & Dry-Paper Shed (Demo)",
     "category": "recycling_point",
     "locality": "Pendurthi",
-    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
     "description": "Fictional self-service dry-waste shed welcoming bulk paper bundles, cartons, HDPE containers, and clean textiles. Synthetic demonstration record.",
     "operatingHours": {
-      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
       "openTime": "08:30",
       "closeTime": "17:00"
     },
@@ -1568,10 +2483,911 @@
     },
     "isSynthetic": true,
     "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
-    "acceptedMaterials": ["textiles", "paper", "cardboard", "plastic_hdpe"],
+    "acceptedMaterials": [
+      "textiles",
+      "paper",
+      "cardboard",
+      "plastic_hdpe"
+    ],
     "dropOffType": "self_service_bin",
     "requiresSorting": true,
     "bulkDropOffAvailable": true,
     "acceptedConditionNotes": "Dry, tied textile bags and flattened cartons only."
+  },
+  {
+    "id": "REC-031",
+    "name": "MVP Twilight E-Drop Locker (Demo)",
+    "category": "recycling_point",
+    "locality": "MVP Colony",
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional evening-only locker accepting sorted cans and compact fluorescent lamps after workday hours.",
+    "operatingHours": {
+      "days": [
+        "tuesday",
+        "thursday",
+        "saturday"
+      ],
+      "openTime": "16:30",
+      "closeTime": "20:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": "unknown",
+      "seatingAvailable": false,
+      "assistanceAvailable": false
+    },
+    "acceptedMaterials": [
+      "aluminum_cans",
+      "steel_cans",
+      "bulbs_cfl"
+    ],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-032",
+    "name": "Bayside Sunday Express Bank (Demo)",
+    "category": "recycling_point",
+    "locality": "MVP Colony",
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional Sunday-only neighborhood dry-waste point for paper, cartons, PET bottles, and metal scrap.",
+    "operatingHours": {
+      "days": [
+        "sunday"
+      ],
+      "openTime": "07:00",
+      "closeTime": "12:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": "unknown",
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "plastic_pet",
+      "metal_scrap"
+    ],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-033",
+    "name": "Hillcrest Dawn Paper & Can Kiosk (Demo)",
+    "category": "recycling_point",
+    "locality": "Seethammadhara",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional early-morning drop-off kiosk serving residents before office hours with tactile guide strips.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "wednesday",
+        "friday"
+      ],
+      "openTime": "06:00",
+      "closeTime": "10:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": false,
+      "accessibleRestroom": "unknown",
+      "tactilePaving": true,
+      "seatingAvailable": true,
+      "assistanceAvailable": false
+    },
+    "acceptedMaterials": [
+      "paper",
+      "aluminum_cans",
+      "plastic_hdpe",
+      "cardboard"
+    ],
+    "dropOffType": "hybrid",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-034",
+    "name": "Ridge Afternoon Reuse Counter (Demo)",
+    "category": "recycling_point",
+    "locality": "Seethammadhara",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional mid-week afternoon counter accepting clean textiles, paper, and steel cans. Wheelchair clearance unverified.",
+    "operatingHours": {
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday"
+      ],
+      "openTime": "12:30",
+      "closeTime": "17:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": "unknown",
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "acceptedMaterials": [
+      "textiles",
+      "paper",
+      "steel_cans"
+    ],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-035",
+    "name": "Coastal IT Weekend Recovery Bay (Demo)",
+    "category": "recycling_point",
+    "locality": "Madhurawada",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
+    "description": "Fictional weekend-only accessible recovery station handling electronics, batteries, lamps, and PET bottles.",
+    "operatingHours": {
+      "days": [
+        "saturday",
+        "sunday"
+      ],
+      "openTime": "10:30",
+      "closeTime": "16:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": true,
+      "accessibleRestroom": true,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "acceptedMaterials": [
+      "e_waste",
+      "batteries",
+      "bulbs_cfl",
+      "plastic_pet"
+    ],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-036",
+    "name": "Tech Ridge Late-Hour Carton Point (Demo)",
+    "category": "recycling_point",
+    "locality": "Madhurawada",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
+    "description": "Fictional weekday evening drop-off point suited for bulk cardboard, metal scrap, and aluminum cans.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
+      "openTime": "16:00",
+      "closeTime": "20:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": true,
+      "accessiblePathways": "unknown",
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false
+    },
+    "acceptedMaterials": [
+      "cardboard",
+      "metal_scrap",
+      "aluminum_cans"
+    ],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-037",
+    "name": "Portside Midday Metal & Plastic Yard (Demo)",
+    "category": "recycling_point",
+    "locality": "Gajuwaka",
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
+    "description": "Fictional midday industrial-corridor yard taking scrap metal, rigid HDPE, PET bottles, and steel cans.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "tuesday",
+        "thursday",
+        "friday"
+      ],
+      "openTime": "11:00",
+      "closeTime": "16:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": true,
+      "accessibleRestroom": "unknown",
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": true
+    },
+    "acceptedMaterials": [
+      "metal_scrap",
+      "plastic_hdpe",
+      "plastic_pet",
+      "steel_cans"
+    ],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-038",
+    "name": "Central Evening Textile & Paper Exchange (Demo)",
+    "category": "recycling_point",
+    "locality": "Dwaraka Nagar",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
+    "description": "Fictional evening community counter collecting wearable textiles, dry paper, and folded cartons.",
+    "operatingHours": {
+      "days": [
+        "wednesday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "openTime": "17:00",
+      "closeTime": "20:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": false,
+      "accessibleRestroom": true,
+      "tactilePaving": true,
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "acceptedMaterials": [
+      "textiles",
+      "paper",
+      "cardboard"
+    ],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-039",
+    "name": "Stationside Early-Bird Battery Box (Demo)",
+    "category": "recycling_point",
+    "locality": "Dwaraka Nagar",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
+    "description": "Fictional early-morning drop box for batteries, bulbs, and cans. Accessibility features remain unverified.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "wednesday",
+        "friday",
+        "sunday"
+      ],
+      "openTime": "06:30",
+      "closeTime": "11:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": "unknown",
+      "stepFreeEntry": "unknown",
+      "accessiblePathways": "unknown",
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false
+    },
+    "acceptedMaterials": [
+      "batteries",
+      "bulbs_cfl",
+      "aluminum_cans"
+    ],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "REC-040",
+    "name": "Pendurthi Community Pop-Up Drop (Demo)",
+    "category": "recycling_point",
+    "locality": "Pendurthi",
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
+    "description": "Fictional rotating pop-up collection point whose operating days and hours are currently unverified.",
+    "operatingHours": {
+      "days": [],
+      "openTime": "",
+      "closeTime": "",
+      "isUnknown": true,
+      "notes": "Rotating schedule not yet confirmed"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": "unknown",
+      "accessiblePathways": "unknown",
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": false
+    },
+    "acceptedMaterials": [
+      "paper",
+      "cardboard",
+      "glass",
+      "plastic_pet"
+    ],
+    "dropOffType": "hybrid",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "CMP-011",
+    "name": "MVP Twilight Organics Bin (Demo)",
+    "category": "composting_hub",
+    "locality": "MVP Colony",
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional evening-hours neighborhood tumbler accepting household kitchen scraps and coffee/tea residue.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "wednesday",
+        "friday",
+        "sunday"
+      ],
+      "openTime": "16:30",
+      "closeTime": "20:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": false
+    },
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "coffee_grounds",
+      "tea_leaves",
+      "eggshells"
+    ],
+    "compostingMethod": "tumbler",
+    "dropOffType": "self_service_bin",
+    "requiresPreSegregation": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "CMP-012",
+    "name": "Hilltop Weekend Mulch & Leaf Yard (Demo)",
+    "category": "composting_hub",
+    "locality": "Seethammadhara",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional weekend yard accepting yard trimmings, dry leaves, coconut shells, and shredded paper. Wheelchair access unverified.",
+    "operatingHours": {
+      "days": [
+        "saturday",
+        "sunday"
+      ],
+      "openTime": "07:30",
+      "closeTime": "13:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": "unknown",
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "acceptedOrganicWaste": [
+      "dry_leaves",
+      "garden_trimmings",
+      "coconut_shells",
+      "shredded_paper"
+    ],
+    "compostingMethod": "community_windrow",
+    "dropOffType": "staffed_drop_off",
+    "requiresPreSegregation": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "CMP-013",
+    "name": "Sunrise Vermi Terrace (Demo)",
+    "category": "composting_hub",
+    "locality": "Madhurawada",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
+    "description": "Fictional early-morning vermicomposting terrace focused on vegetable peels, fruit waste, and eggshells.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "tuesday",
+        "thursday",
+        "saturday"
+      ],
+      "openTime": "06:00",
+      "closeTime": "10:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": false,
+      "accessibleParking": false,
+      "accessibleRestroom": "unknown",
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": true
+    },
+    "acceptedOrganicWaste": [
+      "vegetable_peels",
+      "fruit_waste",
+      "coffee_grounds",
+      "eggshells"
+    ],
+    "compostingMethod": "vermicomposting",
+    "dropOffType": "staffed_drop_off",
+    "requiresPreSegregation": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "CMP-014",
+    "name": "Harbor Afternoon Compost Pit (Demo)",
+    "category": "composting_hub",
+    "locality": "Gajuwaka",
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
+    "description": "Fictional afternoon-intake aerobic pit accepting mixed kitchen and garden organics.",
+    "operatingHours": {
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
+      "openTime": "13:00",
+      "closeTime": "17:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": false,
+      "accessiblePathways": false,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false
+    },
+    "acceptedOrganicWaste": [
+      "kitchen_scraps",
+      "garden_trimmings",
+      "dry_leaves",
+      "tea_leaves"
+    ],
+    "compostingMethod": "aerobic_pit",
+    "dropOffType": "scheduled_intake",
+    "requiresPreSegregation": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "CMP-015",
+    "name": "Midtown Morning Shred & Scrap Hub (Demo)",
+    "category": "composting_hub",
+    "locality": "Dwaraka Nagar",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Gajuwaka"
+    ],
+    "description": "Fictional morning composting intake point pairing shredded paper with vegetable and fruit scraps.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
+      "openTime": "08:30",
+      "closeTime": "12:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": false,
+      "accessibleRestroom": true,
+      "tactilePaving": "unknown",
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "acceptedOrganicWaste": [
+      "shredded_paper",
+      "vegetable_peels",
+      "fruit_waste",
+      "kitchen_scraps"
+    ],
+    "compostingMethod": "tumbler",
+    "dropOffType": "staffed_drop_off",
+    "requiresPreSegregation": true,
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "PRK-011",
+    "name": "Colony Sunrise Sensory Lawn (Demo)",
+    "category": "park",
+    "locality": "MVP Colony",
+    "nearbyAreas": [
+      "Seethammadhara",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional morning-only inclusive park with smooth pathways, tactile guide strips, and shaded senior seating.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "openTime": "05:00",
+      "closeTime": "10:30",
+      "overrides": [
+        {
+          "days": [
+            "sunday"
+          ],
+          "openTime": "05:30",
+          "closeTime": "11:30",
+          "label": "Sunday extended morning hours"
+        }
+      ]
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": true,
+      "accessibleRestroom": true,
+      "tactilePaving": true,
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "amenities": [
+      "walking_track",
+      "benches",
+      "shaded_seating",
+      "sensory_garden",
+      "senior_zone",
+      "drinking_water"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "tactile_guide_strips",
+      "public_toilets",
+      "water_refill_station"
+    ],
+    "shadedAreas": true,
+    "trailSurface": "paved",
+    "familyFriendly": true,
+    "entryFeeType": "free",
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "PRK-012",
+    "name": "Seethammadhara Evening Breeze Garden (Demo)",
+    "category": "park",
+    "locality": "Seethammadhara",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Dwaraka Nagar",
+      "Madhurawada"
+    ],
+    "description": "Fictional afternoon-and-evening garden with paved loops, gazebo shelter, and warm pathway lighting.",
+    "operatingHours": {
+      "days": [
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "openTime": "15:30",
+      "closeTime": "20:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": "unknown",
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": false
+    },
+    "amenities": [
+      "walking_track",
+      "benches",
+      "gazebo",
+      "lighting",
+      "shaded_seating"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "shelter_pavilion",
+      "waste_segregation_bins"
+    ],
+    "shadedAreas": true,
+    "trailSurface": "paved",
+    "familyFriendly": true,
+    "entryFeeType": "free",
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "PRK-013",
+    "name": "Palm Valley Trail & Picnic Ground (Demo)",
+    "category": "park",
+    "locality": "Madhurawada",
+    "nearbyAreas": [
+      "MVP Colony",
+      "Seethammadhara",
+      "Pendurthi"
+    ],
+    "description": "Fictional weekend-only natural-soil butterfly trail and picnic lawn with designated vehicle parking.",
+    "operatingHours": {
+      "days": [
+        "saturday",
+        "sunday"
+      ],
+      "openTime": "06:30",
+      "closeTime": "18:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": false,
+      "accessiblePathways": false,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": false
+    },
+    "amenities": [
+      "butterfly_garden",
+      "lawn_area",
+      "children_play_area",
+      "benches"
+    ],
+    "facilities": [
+      "parking_zone",
+      "waste_segregation_bins"
+    ],
+    "shadedAreas": false,
+    "trailSurface": "natural_soil",
+    "familyFriendly": true,
+    "entryFeeType": "nominal_fee",
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "PRK-014",
+    "name": "Pendurthi Accessible Senior Courtyard (Demo)",
+    "category": "park",
+    "locality": "Pendurthi",
+    "nearbyAreas": [
+      "Madhurawada",
+      "Gajuwaka"
+    ],
+    "description": "Fictional morning courtyard built for older adults with shaded benches, drinking water, and ramp entry.",
+    "operatingHours": {
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
+      "openTime": "06:30",
+      "closeTime": "11:30",
+      "overrides": [
+        {
+          "days": [
+            "saturday"
+          ],
+          "openTime": "07:00",
+          "closeTime": "13:00",
+          "label": "Saturday extended morning"
+        }
+      ]
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessiblePathways": true,
+      "accessibleParking": true,
+      "accessibleRestroom": true,
+      "tactilePaving": "unknown",
+      "seatingAvailable": true,
+      "assistanceAvailable": true
+    },
+    "amenities": [
+      "senior_zone",
+      "benches",
+      "shaded_seating",
+      "drinking_water",
+      "restrooms"
+    ],
+    "facilities": [
+      "paved_pathways",
+      "ramp_access",
+      "public_toilets",
+      "shelter_pavilion",
+      "help_desk"
+    ],
+    "shadedAreas": true,
+    "trailSurface": "paved",
+    "familyFriendly": true,
+    "entryFeeType": "free",
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
+  },
+  {
+    "id": "PRK-015",
+    "name": "Gajuwaka Neighborhood Green Patch (Demo)",
+    "category": "park",
+    "locality": "Gajuwaka",
+    "nearbyAreas": [
+      "Dwaraka Nagar",
+      "Pendurthi"
+    ],
+    "description": "Fictional pocket lawn whose exact opening hours and accessibility status are currently unverified.",
+    "operatingHours": {
+      "days": [],
+      "openTime": "",
+      "closeTime": "",
+      "isUnknown": true,
+      "notes": "Opening hours not yet verified"
+    },
+    "accessibility": {
+      "wheelchairAccessible": "unknown",
+      "stepFreeEntry": "unknown",
+      "accessiblePathways": "unknown",
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": false
+    },
+    "amenities": [
+      "lawn_area",
+      "benches"
+    ],
+    "facilities": [
+      "waste_segregation_bins"
+    ],
+    "shadedAreas": false,
+    "trailSurface": "gravel",
+    "familyFriendly": true,
+    "entryFeeType": "free",
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only."
   }
 ]

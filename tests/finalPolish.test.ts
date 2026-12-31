@@ -36,15 +36,19 @@ describe("Final Polish: Independent Schedule Priorities, Distance Confirm, Extra
       },
     });
     expect(dayCriticalOnly.recommendations.map((r) => r.serviceId)).toEqual([
+      "REC-032",
       "REC-002",
     ]);
     expect(
       dayCriticalOnly.excludedServices.some((e) => e.serviceId === "REC-001")
     ).toBe(true);
+    expect(
+      dayCriticalOnly.excludedServices.some((e) => e.serviceId === "REC-031")
+    ).toBe(true);
 
     // Flip: preferredDays=Flexible (Sunday), preferredHours=Critical (08:00-09:00):
-    // -> REC-001 overlaps 08:00-09:00 Mon-Fri so MUST stay eligible!
-    // -> REC-002 opens at 10:00 (no overlap with 08:00-09:00!) so MUST be excluded!
+    // -> REC-001 (08:00-18:00 Mon-Sat) and REC-032 (07:00-12:30 Sun) overlap 08:00-09:00 so stay eligible!
+    // -> REC-002 (10:00-19:00) and REC-031 (16:30-20:30) do NOT overlap -> MUST be excluded!
     const hoursCriticalOnly = matchGreenServices({
       mandatory: {
         category: "recycling_point",
@@ -67,10 +71,14 @@ describe("Final Polish: Independent Schedule Priorities, Distance Confirm, Extra
       },
     });
     expect(hoursCriticalOnly.recommendations.map((r) => r.serviceId)).toEqual([
+      "REC-032",
       "REC-001",
     ]);
     expect(
       hoursCriticalOnly.excludedServices.some((e) => e.serviceId === "REC-002")
+    ).toBe(true);
+    expect(
+      hoursCriticalOnly.excludedServices.some((e) => e.serviceId === "REC-031")
     ).toBe(true);
   });
 

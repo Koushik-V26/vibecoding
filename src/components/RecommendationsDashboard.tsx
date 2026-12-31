@@ -4,6 +4,7 @@ import { useState } from "react";
 import type {
   DirectoryMatchResult,
   MatchedServiceRecommendation,
+  ScheduleAvailabilityStatus,
 } from "@/types/tools";
 import type {
   ExcludedServiceRecord,
@@ -106,6 +107,67 @@ function triStateBadge(label: string, state: TriStateAccessibility) {
   );
 }
 
+function scheduleBadge(
+  status: ScheduleAvailabilityStatus,
+  label: string
+) {
+  if (status === "available_preferred_time" || status === "not_specified") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-light-green px-2.5 py-0.5 text-[11px] font-medium text-primary">
+        <CheckIcon className="h-3 w-3" />
+        <span>{status === "not_specified" ? "Schedule listed" : label}</span>
+      </span>
+    );
+  }
+  if (status === "available_different_time") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-warning/35 bg-warning-bg px-2.5 py-0.5 text-[11px] font-medium text-warning-ink">
+        <ClockIcon className="h-3 w-3 text-warning" />
+        <span>{label}</span>
+      </span>
+    );
+  }
+  if (status === "closed_selected_day") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-error/35 bg-error-bg px-2.5 py-0.5 text-[11px] font-medium text-error-ink">
+        <InfoIcon className="h-3 w-3 text-error" />
+        <span>{label}</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-warning/35 bg-warning-bg px-2.5 py-0.5 text-[11px] font-medium text-warning-ink">
+      <InfoIcon className="h-3 w-3 text-warning" />
+      <span>{label}</span>
+    </span>
+  );
+}
+
+function getScoreChips(rec: MatchedServiceRecommendation): string[] {
+  const b = rec.scoreBreakdown;
+  const chips: string[] = [];
+  if (b.wasteScore !== null) chips.push(`Waste ${b.wasteScore}%`);
+  if (b.localityScore !== null) chips.push(`Area ${b.localityScore}%`);
+  if (b.distanceScore !== null && b.distanceScore !== undefined) {
+    chips.push(`Distance ${b.distanceScore}% (sim.)`);
+  }
+  if (b.daysScore !== null && b.daysScore !== undefined) {
+    chips.push(`Day ${b.daysScore}%`);
+  }
+  if (b.hoursScore !== null && b.hoursScore !== undefined) {
+    chips.push(`Time ${b.hoursScore}%`);
+  } else if (b.scheduleScore !== null) {
+    chips.push(`Schedule ${b.scheduleScore}%`);
+  }
+  if (b.accessibilityScore !== null && b.accessibilityScore !== undefined) {
+    chips.push(`Access ${b.accessibilityScore}%`);
+  }
+  if (b.extrasScore !== null && b.extrasScore !== undefined) {
+    chips.push(`Prefs ${b.extrasScore}%`);
+  }
+  return chips;
+}
+
 function ServiceCard({
   rec,
   rank,
@@ -117,6 +179,7 @@ function ServiceCard({
 }) {
   const badge = getFriendlyBadge(rec, isBest);
   const status = rec.accessibilityStatus;
+  const scoreChips = getScoreChips(rec);
 
   return (
     <article
@@ -141,6 +204,10 @@ function ServiceCard({
                 #{rank} &middot; {badge}
               </span>
             </span>
+            {scheduleBadge(
+              rec.scheduleAvailabilityStatus,
+              rec.scheduleAvailabilityLabel
+            )}
             <span className="text-xs font-medium text-muted">
               {formatTokenLabel(rec.category)}
             </span>
@@ -178,6 +245,19 @@ function ServiceCard({
         {getPlainExplanation(rec)}
       </p>
 
+      {scoreChips.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {scoreChips.map((chip) => (
+            <span
+              key={chip}
+              className="rounded-md border border-border-soft bg-canvas px-2 py-0.5 text-[11px] font-medium text-ink"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+      )}
+
       {rec.acceptedMaterials.length > 0 && (
         <div className="mt-4">
           <div className="text-xs font-medium text-muted">Accepts</div>
@@ -198,19 +278,45 @@ function ServiceCard({
         <div className="mt-4 flex flex-wrap gap-1.5">
           {triStateBadge("Wheelchair", status.wheelchairAccessible)}
           {triStateBadge("Step-free", status.stepFreeEntry)}
+          {triStateBadge("Pathways", status.accessiblePathways)}
           {triStateBadge("Restroom", status.accessibleRestroom)}
           {triStateBadge("Parking", status.accessibleParking)}
+          {triStateBadge("Tactile", status.tactilePaving)}
+          {triStateBadge("Seating", status.seatingAvailable)}
+          {triStateBadge("Assistance", status.assistanceAvailable)}
         </div>
       )}
 
-      {rec.unmatchedPreferences.length > 0 && (
-        <p className="mt-4 flex items-start gap-1.5 rounded-xl border border-warning/30 bg-warning-bg px-3.5 py-2 text-xs text-warning-ink">
-          <InfoIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
-          <span>
-            <strong className="font-semibold">Compromise: </strong>
-            {rec.unmatchedPreferences[0]}
-          </span>
-        </p>
+      {(rec.matchedCriteria.length > 0 || rec.unmatchedPreferences.length > 0) && (
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {rec.matchedCriteria.length > 0 && (
+            <div className="rounded-xl border border-primary/15 bg-light-green/70 px-3 py-2 text-xs">
+              <div className="font-semibold text-primary">Satisfied</div>
+              <ul className="mt-1 space-y-0.5 text-ink">
+                {rec.matchedCriteria.slice(0, 4).map((item) => (
+                  <li key={item} className="flex items-start gap-1">
+                    <CheckIcon className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {rec.unmatchedPreferences.length > 0 && (
+            <div className="rounded-xl border border-warning/30 bg-warning-bg px-3 py-2 text-xs text-warning-ink">
+              <div className="font-semibold">Not met / compromise</div>
+              <ul className="mt-1 space-y-0.5">
+                {rec.unmatchedPreferences.slice(0, 4).map((item) => (
+                  <li key={item} className="flex items-start gap-1">
+                    <InfoIcon className="mt-0.5 h-3 w-3 shrink-0 text-warning" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
 
       {rec.scoreBreakdown.explanation && (
@@ -245,7 +351,14 @@ function ExcludedServiceRow({ item }: { item: ExcludedServiceRecord }) {
               item.isUnverified ? "text-warning" : "text-error"
             }`}
           />
-          <span>{item.isUnverified ? "Unverified access" : "Not eligible"}</span>
+          <span>
+            {item.isUnverified
+              ? item.reasonCategories.includes("schedule_unknown") &&
+                !item.reasonCategories.includes("accessibility_unknown")
+                ? "Unknown schedule"
+                : "Unverified info"
+              : "Not eligible"}
+          </span>
         </span>
       </div>
       <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-ink">
@@ -259,6 +372,10 @@ function ExcludedServiceRow({ item }: { item: ExcludedServiceRecord }) {
           item.accessibilityStatus.wheelchairAccessible
         )}
         {triStateBadge("Step-free", item.accessibilityStatus.stepFreeEntry)}
+        {triStateBadge(
+          "Pathways",
+          item.accessibilityStatus.accessiblePathways
+        )}
       </div>
     </li>
   );
@@ -269,10 +386,25 @@ export function RecommendationsDashboard({
   onRequestRelaxConstraint,
 }: RecommendationsDashboardProps) {
   const [showOtherAlternatives, setShowOtherAlternatives] = useState(false);
+  const [showScheduleAlternatives, setShowScheduleAlternatives] = useState(false);
   const [showConflicts, setShowConflicts] = useState(false);
 
-  const bestMatch = matches.recommendations[0];
-  const allOtherMatches = matches.recommendations.slice(1);
+  // Separate genuinely available matches (open at preferred day & time) from
+  // services open at a different time, closed on selected day, or unknown schedule.
+  const availableMatches = matches.recommendations.filter(
+    (r) =>
+      r.scheduleAvailabilityStatus === "available_preferred_time" ||
+      r.scheduleAvailabilityStatus === "not_specified"
+  );
+  const scheduleAlternatives = matches.recommendations.filter(
+    (r) =>
+      r.scheduleAvailabilityStatus === "available_different_time" ||
+      r.scheduleAvailabilityStatus === "closed_selected_day" ||
+      r.scheduleAvailabilityStatus === "unknown_schedule"
+  );
+
+  const bestMatch = availableMatches[0];
+  const allOtherMatches = availableMatches.slice(1);
   const conflictList = matches.excludedServices.filter(
     (e) =>
       e.isUnverified ||
@@ -281,6 +413,7 @@ export function RecommendationsDashboard({
           c === "accessibility_conflict" ||
           c === "accessibility_unknown" ||
           c === "schedule_conflict" ||
+          c === "schedule_unknown" ||
           c === "distance_exceeded"
       )
   );
@@ -341,11 +474,14 @@ export function RecommendationsDashboard({
       {!bestMatch ? (
         <section className="rounded-2xl border border-border-soft bg-surface p-8 text-center">
           <h3 className="text-lg font-semibold text-ink">
-            No matching services found
+            {scheduleAlternatives.length > 0
+              ? "No service is open at your preferred day and time"
+              : "No matching services found"}
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            None of our sample locations meet all your Critical requirements.
-            Adjust your answers above or inspect the conflicting options below.
+            {scheduleAlternatives.length > 0
+              ? "Services below either operate at different hours, are closed on your selected day, or have an unverified schedule. Check the alternatives section below."
+              : "None of our sample locations meet all your Critical requirements. Adjust your answers above or inspect the conflicting options below."}
           </p>
         </section>
       ) : (
@@ -353,12 +489,12 @@ export function RecommendationsDashboard({
           {/* Single Best Personalized Match */}
           <section className="flex flex-col gap-3">
             <h3 className="text-lg font-semibold text-ink">
-              Best recommendation
+              Best available recommendation
             </h3>
             <ServiceCard rec={bestMatch} rank={1} isBest />
           </section>
 
-          {/* Expandable: ALL other eligible alternatives in ranked order */}
+          {/* Expandable: ALL other eligible alternatives open at preferred time */}
           {allOtherMatches.length > 0 && (
             <section
               className="rounded-2xl border border-border-soft bg-surface"
@@ -397,6 +533,55 @@ export function RecommendationsDashboard({
             </section>
           )}
         </>
+      )}
+
+      {/* Expandable: Different hours / closed on selected day / unknown schedule */}
+      {scheduleAlternatives.length > 0 && (
+        <section
+          className="rounded-2xl border border-warning/35 bg-surface"
+          aria-label="Different hours, closed on selected day, or unknown schedule"
+        >
+          <button
+            type="button"
+            onClick={() => setShowScheduleAlternatives((prev) => !prev)}
+            aria-expanded={showScheduleAlternatives}
+            className="flex min-h-[52px] w-full items-center justify-between gap-3 px-5 py-4 text-left transition hover:bg-warning-bg/50"
+          >
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+              <ClockIcon className="h-4 w-4 text-warning" />
+              <span>
+                Different hours, closed on selected day, or unknown schedule (
+                {scheduleAlternatives.length})
+              </span>
+            </span>
+            <ChevronDownIcon
+              className={`h-4 w-4 text-muted transition-transform ${
+                showScheduleAlternatives ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {showScheduleAlternatives && (
+            <div className="border-t border-border-soft px-5 py-4">
+              <p className="mb-3 text-xs text-muted">
+                These services satisfy your Critical accessibility and waste
+                rules, but are{" "}
+                <strong>not open during your preferred day/time</strong> (or
+                have an unknown schedule).
+              </p>
+              <div className="grid gap-4 md:grid-cols-2">
+                {scheduleAlternatives.map((rec, idx) => (
+                  <ServiceCard
+                    key={rec.serviceId}
+                    rec={rec}
+                    rank={availableMatches.length + idx + 1}
+                    isBest={false}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
       )}
 
       {/* Expandable: Options that don't meet your requirements */}

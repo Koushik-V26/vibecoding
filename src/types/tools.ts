@@ -57,13 +57,23 @@ export type FallbackLevel = 0 | 1 | 2 | 3;
 
 export type LocalityRelation = "exact" | "nearby" | "any";
 
+export type ScheduleAvailabilityStatus =
+  | "available_preferred_time"
+  | "available_different_time"
+  | "closed_selected_day"
+  | "unknown_schedule"
+  | "not_specified";
+
 export interface ScoreBreakdown {
   totalScore: number; // 0-100 normalized score
   wasteScore: number | null; // 0-100 when applicable
   localityScore: number | null; // 0-100 when applicable
   scheduleScore: number | null; // 0-100 when applicable
+  daysScore?: number | null; // 0-100 when preferred days are specified
+  hoursScore?: number | null; // 0-100 when preferred hours are specified
   accessibilityScore?: number | null; // 0-100 when applicable under priority mode
   distanceScore?: number | null; // 0-100 when simulated distance data is supplied
+  extrasScore?: number | null; // 0-100 when secondary preferences are specified
   normalizedWeights: {
     waste: number;
     locality: number;
@@ -94,6 +104,8 @@ export interface MatchedServiceRecommendation {
   isSimulatedDistance?: boolean;
   operatingHours: OpeningHours;
   availabilitySummary: string;
+  scheduleAvailabilityStatus: ScheduleAvailabilityStatus;
+  scheduleAvailabilityLabel: string;
   explanation: string;
   isSyntheticReminder: string;
 }

@@ -41,9 +41,12 @@ export interface RequirementsFormState {
   endTime: string;
   requireWheelchairAccessible: boolean;
   requireStepFreeEntry: boolean;
+  requireAccessiblePathways: boolean;
   requireAccessibleRestroom: boolean;
   requireAccessibleParking: boolean;
   requireTactilePaving: boolean;
+  requireSeatingAvailable: boolean;
+  requireAssistanceAvailable: boolean;
   allowNearbyLocalities: boolean;
   cadence: PlanCadence;
   priorities: UserPriorityConfig;
@@ -108,11 +111,46 @@ const FRIENDLY_ORGANIC_LABELS: Partial<Record<OrganicWasteCategory, string>> = {
 };
 
 const ACCESSIBILITY_OPTIONS = [
-  ["requireWheelchairAccessible", "Wheelchair-friendly access"],
-  ["requireStepFreeEntry", "Step-free entrance"],
-  ["requireAccessibleRestroom", "Accessible restroom"],
-  ["requireAccessibleParking", "Accessible parking"],
-  ["requireTactilePaving", "Tactile paving"],
+  [
+    "requireWheelchairAccessible",
+    "Wheelchair-friendly access",
+    "Usable space and layout for wheelchair users",
+  ],
+  [
+    "requireStepFreeEntry",
+    "Step-free entrance",
+    "No stairs required to enter the facility",
+  ],
+  [
+    "requireAccessiblePathways",
+    "Accessible pathways",
+    "Smooth, unobstructed paths inside the site",
+  ],
+  [
+    "requireAccessibleRestroom",
+    "Accessible restroom",
+    "Restroom designed for mobility access",
+  ],
+  [
+    "requireAccessibleParking",
+    "Accessible parking",
+    "Designated nearby parking space",
+  ],
+  [
+    "requireTactilePaving",
+    "Tactile paving",
+    "Textured guide strips for low-vision navigation",
+  ],
+  [
+    "requireSeatingAvailable",
+    "Seating available",
+    "Benches or resting seats on site",
+  ],
+  [
+    "requireAssistanceAvailable",
+    "Staff assistance available",
+    "On-site staff or helper if needed",
+  ],
 ] as const;
 
 const PRIORITY_HELP: Record<PreferencePriority, string> = {
@@ -551,13 +589,13 @@ export function RequirementsPanel({
           </label>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {ACCESSIBILITY_OPTIONS.map(([key, label]) => {
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {ACCESSIBILITY_OPTIONS.map(([key, label, help]) => {
             const checked = form[key];
             return (
               <label
                 key={key}
-                className={`flex min-h-[46px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-sm transition ${
+                className={`flex min-h-[54px] cursor-pointer items-start gap-3 rounded-xl border px-4 py-2.5 text-sm transition ${
                   checked
                     ? "border-primary bg-light-green font-medium text-ink"
                     : "border-border-soft bg-surface text-ink hover:border-secondary"
@@ -569,13 +607,23 @@ export function RequirementsPanel({
                   onChange={(e) =>
                     onChange({ ...form, [key]: e.target.checked })
                   }
-                  className="h-4 w-4 rounded border-border-soft accent-primary"
+                  className="mt-1 h-4 w-4 shrink-0 rounded border-border-soft accent-primary"
                 />
-                <span>{label}</span>
+                <span className="flex flex-col">
+                  <span>{label}</span>
+                  <span className="text-[11px] font-normal text-muted">
+                    {help}
+                  </span>
+                </span>
               </label>
             );
           })}
         </div>
+        <p className="text-xs text-muted">
+          Accessibility statuses are tracked as <strong>Yes</strong>,{" "}
+          <strong>No</strong>, or <strong>Unknown</strong>. Unknown (unverified)
+          locations are never assumed to be accessible.
+        </p>
       </section>
 
       {/* Expandable More preferences */}

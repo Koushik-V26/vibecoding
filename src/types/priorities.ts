@@ -27,6 +27,7 @@ export type TriStateAccessibility = (typeof TRI_STATE_ACCESSIBILITY)[number];
 export interface AccessibilityStatusMap {
   wheelchairAccessible: TriStateAccessibility;
   stepFreeEntry: TriStateAccessibility;
+  accessiblePathways: TriStateAccessibility;
   accessibleParking: TriStateAccessibility;
   accessibleRestroom: TriStateAccessibility;
   tactilePaving: TriStateAccessibility;
@@ -62,6 +63,7 @@ export type ExcludedReasonCategory =
   | "accessibility_conflict"
   | "accessibility_unknown"
   | "schedule_conflict"
+  | "schedule_unknown"
   | "distance_exceeded"
   | "locality_restricted";
 
@@ -75,6 +77,12 @@ export interface ExcludedServiceRecord {
   reasons: string[];
   accessibilityStatus: AccessibilityStatusMap;
   availabilitySummary: string;
+  scheduleAvailabilityStatus?:
+    | "available_preferred_time"
+    | "available_different_time"
+    | "closed_selected_day"
+    | "unknown_schedule"
+    | "not_specified";
   simulatedDistanceKm?: number;
   isSimulatedDistance?: boolean;
   requiresConfirmationToRelax: boolean;

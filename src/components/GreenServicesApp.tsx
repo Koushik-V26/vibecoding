@@ -49,9 +49,12 @@ const DEFAULT_FORM: RequirementsFormState = {
   endTime: "12:00",
   requireWheelchairAccessible: false,
   requireStepFreeEntry: false,
+  requireAccessiblePathways: false,
   requireAccessibleRestroom: false,
   requireAccessibleParking: false,
   requireTactilePaving: false,
+  requireSeatingAvailable: false,
+  requireAssistanceAvailable: false,
   allowNearbyLocalities: true,
   cadence: "weekly",
   priorities: { ...DEFAULT_PRIORITY_CONFIG },
@@ -73,9 +76,12 @@ const SAMPLE_SCENARIO_FORM: RequirementsFormState = {
   endTime: "12:00",
   requireWheelchairAccessible: true,
   requireStepFreeEntry: false,
+  requireAccessiblePathways: false,
   requireAccessibleRestroom: false,
   requireAccessibleParking: false,
   requireTactilePaving: false,
+  requireSeatingAvailable: false,
+  requireAssistanceAvailable: false,
   allowNearbyLocalities: true,
   cadence: "weekly",
   priorities: { ...DEFAULT_PRIORITY_CONFIG },
@@ -112,6 +118,9 @@ function formToRequirements(
         ? { requireWheelchairAccessible: true }
         : {}),
       ...(form.requireStepFreeEntry ? { requireStepFreeEntry: true } : {}),
+      ...(form.requireAccessiblePathways
+        ? { requireAccessiblePathways: true }
+        : {}),
       ...(form.requireAccessibleRestroom
         ? { requireAccessibleRestroom: true }
         : {}),
@@ -119,6 +128,12 @@ function formToRequirements(
         ? { requireAccessibleParking: true }
         : {}),
       ...(form.requireTactilePaving ? { requireTactilePaving: true } : {}),
+      ...(form.requireSeatingAvailable
+        ? { requireSeatingAvailable: true }
+        : {}),
+      ...(form.requireAssistanceAvailable
+        ? { requireAssistanceAvailable: true }
+        : {}),
       ...(validMaxDist !== undefined
         ? { maxSimulatedDistanceKm: validMaxDist }
         : {}),
@@ -166,9 +181,12 @@ function requirementsToForm(
     endTime: window?.endTime ?? prev.endTime,
     requireWheelchairAccessible: Boolean(req.mandatory.requireWheelchairAccessible),
     requireStepFreeEntry: Boolean(req.mandatory.requireStepFreeEntry),
+    requireAccessiblePathways: Boolean(req.mandatory.requireAccessiblePathways),
     requireAccessibleRestroom: Boolean(req.mandatory.requireAccessibleRestroom),
     requireAccessibleParking: Boolean(req.mandatory.requireAccessibleParking),
     requireTactilePaving: Boolean(req.mandatory.requireTactilePaving),
+    requireSeatingAvailable: Boolean(req.mandatory.requireSeatingAvailable),
+    requireAssistanceAvailable: Boolean(req.mandatory.requireAssistanceAvailable),
     allowNearbyLocalities: req.flexible.allowNearbyLocalities ?? true,
     cadence,
     preferStaffedService: Boolean(req.flexible.preferStaffedService),
@@ -364,7 +382,62 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
   }
 
   function handleChangePriorities(nextPriorities: UserPriorityConfig) {
-    setForm({ ...form, priorities: nextPriorities });
+    // Guard against silent relaxation of critical accessibility or distance.
+    const relaxingAccessibility =
+      form.priorities.accessibility === "critical" &&
+      nextPriorities.accessibility !== "critical" &&
+      (form.requireWheelchairAccessible ||
+        form.requireStepFreeEntry ||
+        form.requireAccessiblePathways ||
+        form.requireAccessibleRestroom ||
+        form.requireAccessibleParking ||
+        form.requireTactilePaving ||
+        form.requireSeatingAvailable ||
+        form.requireAssistanceAvailable);
+
+    if (relaxingAccessibility) {
+      setPendingMessage("Relax accessibility requirement");
+      setPendingConfirmation({
+        id: "relax-accessibility",
+        constraint: "accessibility",
+        message:
+          "Relaxing a critical accessibility requirement may show locations that do not meet your accessibility needs or have unverified access. Do you want to continue?",
+        previousValue: "Critical (must-have)",
+        proposedValue: nextPriorities.accessibility,
+      });
+      setUpdateFeedback(
+        "Confirmation required before relaxing your critical accessibility requirement."
+      );
+      return;
+    }
+
+    const relaxingDistance =
+      form.priorities.distance === "critical" &&
+      nextPriorities.distance !== "critical" &&
+      form.maxSimulatedDistanceKm.trim() !== "";
+
+    if (relaxingDistance) {
+      setPendingMessage("Relax distance limit");
+      setPendingConfirmation({
+        id: "relax-distance",
+        constraint: "distance",
+        message:
+          "Your maximum travel distance is a critical requirement. Relaxing it may show services beyond your selected limit. Continue?",
+        previousValue: `Critical (max ${form.maxSimulatedDistanceKm} km simulated)`,
+        proposedValue: nextPriorities.distance,
+      });
+      setUpdateFeedback(
+        "Confirmation required before relaxing your critical maximum travel distance."
+      );
+      return;
+    }
+
+    const nextForm = { ...form, priorities: nextPriorities };
+    setForm(nextForm);
+    setUpdateFeedback(
+      "Updated priorities and recalculated recommendations and match scores."
+    );
+    void executeDiscovery(nextForm);
   }
 
   const isAiConnected = Boolean(response && response.mode === "ai_connected");

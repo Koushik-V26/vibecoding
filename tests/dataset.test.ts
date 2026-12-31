@@ -54,21 +54,21 @@ describe("Green Services Dataset Validation (Phase 1)", () => {
     expect(result.valid).toBe(true);
   });
 
-  it("1. contains exactly 50 records", () => {
+  it("1. contains exactly 70 records", () => {
     expect(rawGreenServices).toHaveLength(EXPECTED_TOTAL_RECORDS);
     const services = getGreenServices();
-    expect(services).toHaveLength(50);
+    expect(services).toHaveLength(70);
   });
 
-  it("2. contains exactly 30 recycling points, 10 composting hubs, and 10 parks", () => {
+  it("2. contains exactly 40 recycling points, 15 composting hubs, and 15 parks", () => {
     const counts = getCategoryCounts(getGreenServices());
     expect(counts).toEqual(EXPECTED_CATEGORY_COUNTS);
-    expect(counts.recycling_point).toBe(30);
-    expect(counts.composting_hub).toBe(10);
-    expect(counts.park).toBe(10);
+    expect(counts.recycling_point).toBe(40);
+    expect(counts.composting_hub).toBe(15);
+    expect(counts.park).toBe(15);
   });
 
-  it("2b. distributes exactly 5 recycling points to each of the 6 localities and covers all 12 recyclable materials in every locality", () => {
+  it("2b. distributes at least 5 recycling points to each of the 6 localities and covers all 12 recyclable materials in every locality", () => {
     const services = getGreenServices();
     const recyclingPoints = services.filter(
       (s) => s.category === "recycling_point"
@@ -78,7 +78,7 @@ describe("Green Services Dataset Validation (Phase 1)", () => {
       const localPoints = recyclingPoints.filter(
         (s) => s.locality === locality
       );
-      expect(localPoints).toHaveLength(5);
+      expect(localPoints.length).toBeGreaterThanOrEqual(5);
 
       const coveredMaterials = new Set<string>();
       for (const point of localPoints) {
@@ -139,10 +139,13 @@ describe("Green Services Dataset Validation (Phase 1)", () => {
     expect(getLocalityMap().metadata.isSynthetic).toBe(true);
   });
 
-  it("6. defines valid 24-hour operating hours with openTime < closeTime", () => {
+  it("6. defines valid 24-hour operating hours (or explicit isUnknown) with openTime < closeTime", () => {
     const services = getGreenServices();
     for (const service of services) {
       const { operatingHours } = service;
+      if (operatingHours.isUnknown === true) {
+        continue;
+      }
       expect(operatingHours.days.length).toBeGreaterThan(0);
       expect(operatingHours.openTime).toMatch(TIME_24H_REGEX);
       expect(operatingHours.closeTime).toMatch(TIME_24H_REGEX);
@@ -229,18 +232,27 @@ describe("Green Services Dataset Validation (Phase 1)", () => {
     expect(new Set(signatures).size).toBe(services.length);
   });
 
-  it("10. includes complete, structured accessibility details on every record", () => {
+  it("10. includes complete, structured accessibility details (boolean or tri-state) on every record", () => {
+    const validVals = [true, false, "yes", "no", "unknown"];
     const services = getGreenServices();
     for (const service of services) {
       const a = service.accessibility;
-      expect(typeof a.wheelchairAccessible).toBe("boolean");
-      expect(typeof a.stepFreeEntry).toBe("boolean");
-      expect(typeof a.accessibleParking).toBe("boolean");
-      expect(typeof a.accessibleRestroom).toBe("boolean");
-      expect(typeof a.tactilePaving).toBe("boolean");
-      expect(typeof a.seatingAvailable).toBe("boolean");
-      expect(typeof a.assistanceAvailable).toBe("boolean");
+      expect(validVals).toContain(a.wheelchairAccessible);
+      expect(validVals).toContain(a.stepFreeEntry);
+      if (a.accessiblePathways !== undefined) {
+        expect(validVals).toContain(a.accessiblePathways);
+      }
+      expect(validVals).toContain(a.accessibleParking);
+      expect(validVals).toContain(a.accessibleRestroom);
+      expect(validVals).toContain(a.tactilePaving);
+      expect(validVals).toContain(a.seatingAvailable);
+      expect(validVals).toContain(a.assistanceAvailable);
     }
+    // Verify dataset genuinely contains both unknown accessibility and unknown schedules.
+    expect(
+      services.some((s) => s.accessibility.wheelchairAccessible === "unknown")
+    ).toBe(true);
+    expect(services.some((s) => s.operatingHours.isUnknown === true)).toBe(true);
   });
 
   it("does not include fabricated official addresses, phone numbers, ratings, verified status, distances, or coordinates", () => {

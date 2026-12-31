@@ -165,7 +165,9 @@ describe("Green Services Directory Matcher", () => {
       expect(rec.accessibility.wheelchairAccessible).toBe(true);
     }
     const excludedFalse = realServices.filter(
-      (s) => !s.accessibility.wheelchairAccessible
+      (s) =>
+        s.accessibility.wheelchairAccessible !== true &&
+        s.accessibility.wheelchairAccessible !== "yes"
     );
     for (const s of excludedFalse) {
       expect(result.recommendations.some((r) => r.serviceId === s.id)).toBe(
@@ -362,7 +364,7 @@ describe("Green Services Directory Matcher", () => {
     });
     expect(emptyValid.valid).toBe(true);
     expect(emptyValid.inputErrors).toEqual([]);
-    expect(emptyValid.recommendations).toHaveLength(50);
+    expect(emptyValid.recommendations).toHaveLength(70);
 
     const badTime = matchGreenServices({
       mandatory: {
@@ -384,5 +386,122 @@ describe("Green Services Directory Matcher", () => {
     );
     expect(malformed.valid).toBe(false);
     expect(malformed.recommendations).toEqual([]);
+  });
+
+  it("21. accurately classifies schedule availability, excludes unknown schedules when critical, and responds to day/time changes", () => {
+    // Switching Saturday -> Sunday in MVP Colony for paper genuinely changes top match!
+    const saturday = matchGreenServices({
+      mandatory: {
+        category: "recycling_point",
+        requiredRecyclableMaterials: ["paper"],
+        requireWheelchairAccessible: true,
+      },
+      flexible: {
+        preferredLocality: "MVP Colony",
+        allowNearbyLocalities: false,
+        preferredDays: ["saturday"],
+        preferredTimeWindow: { startTime: "09:00", endTime: "12:00" },
+      },
+      priorities: {
+        waste: "critical",
+        accessibility: "critical",
+        locality: "high",
+        preferredDays: "high",
+        preferredHours: "high",
+        schedule: "high",
+        distance: "medium",
+      },
+    });
+    expect(saturday.recommendations[0].serviceId).toBe("REC-001");
+    expect(saturday.recommendations[0].scheduleAvailabilityStatus).toBe(
+      "available_preferred_time"
+    );
+    const rec032OnSat = saturday.recommendations.find(
+      (r) => r.serviceId === "REC-032"
+    );
+    expect(rec032OnSat?.scheduleAvailabilityStatus).toBe("closed_selected_day");
+    expect(rec032OnSat?.scoreBreakdown.daysScore).toBe(0);
+    expect(rec032OnSat?.scoreBreakdown.hoursScore).toBe(0);
+
+    const sunday = matchGreenServices({
+      mandatory: {
+        category: "recycling_point",
+        requiredRecyclableMaterials: ["paper"],
+        requireWheelchairAccessible: true,
+      },
+      flexible: {
+        preferredLocality: "MVP Colony",
+        allowNearbyLocalities: false,
+        preferredDays: ["sunday"],
+        preferredTimeWindow: { startTime: "09:00", endTime: "12:00" },
+      },
+      priorities: {
+        waste: "critical",
+        accessibility: "critical",
+        locality: "high",
+        preferredDays: "high",
+        preferredHours: "high",
+        schedule: "high",
+        distance: "medium",
+      },
+    });
+    expect(sunday.recommendations[0].serviceId).toBe("REC-032");
+    expect(sunday.recommendations[0].scheduleAvailabilityStatus).toBe(
+      "available_preferred_time"
+    );
+
+    // Unknown schedule (REC-040 in Pendurthi) is excluded when preferredDays is critical!
+    const pendurthiCritical = matchGreenServices({
+      mandatory: {
+        category: "recycling_point",
+        requiredRecyclableMaterials: ["paper"],
+      },
+      flexible: {
+        preferredLocality: "Pendurthi",
+        allowNearbyLocalities: false,
+        preferredDays: ["sunday"],
+      },
+      priorities: {
+        waste: "critical",
+        accessibility: "flexible",
+        locality: "high",
+        preferredDays: "critical",
+        preferredHours: "medium",
+        schedule: "critical",
+        distance: "flexible",
+      },
+    });
+    expect(
+      pendurthiCritical.recommendations.some((r) => r.serviceId === "REC-040")
+    ).toBe(false);
+    const excl040 = pendurthiCritical.excludedServices.find(
+      (e) => e.serviceId === "REC-040"
+    );
+    expect(excl040?.isUnverified).toBe(true);
+    expect(excl040?.reasonCategories).toContain("schedule_unknown");
+    expect(excl040?.scheduleAvailabilityStatus).toBe("unknown_schedule");
+
+    // New accessibility flags (accessiblePathways, seatingAvailable, assistanceAvailable) filter strictly!
+    const pathwayCheck = matchGreenServices({
+      mandatory: {
+        category: "recycling_point",
+        requiredRecyclableMaterials: ["paper"],
+        requireAccessiblePathways: true,
+      },
+      flexible: {
+        preferredLocality: "MVP Colony",
+        allowNearbyLocalities: false,
+      },
+      priorities: { accessibility: "critical" },
+    });
+    // REC-032 has accessiblePathways: "unknown" -> must be excluded as unverified!
+    expect(
+      pathwayCheck.recommendations.some((r) => r.serviceId === "REC-032")
+    ).toBe(false);
+    const excl032 = pathwayCheck.excludedServices.find(
+      (e) => e.serviceId === "REC-032"
+    );
+    expect(excl032?.isUnverified).toBe(true);
+    expect(excl032?.reasonCategories).toContain("accessibility_unknown");
   });
 });

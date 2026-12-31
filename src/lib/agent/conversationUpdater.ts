@@ -191,9 +191,12 @@ export function applyConversationalUpdate(
   const isAccessibilityCurrentlyCritical =
     nextReq.mandatory.requireWheelchairAccessible === true ||
     nextReq.mandatory.requireStepFreeEntry === true ||
+    nextReq.mandatory.requireAccessiblePathways === true ||
     nextReq.mandatory.requireAccessibleRestroom === true ||
     nextReq.mandatory.requireAccessibleParking === true ||
-    nextReq.mandatory.requireTactilePaving === true;
+    nextReq.mandatory.requireTactilePaving === true ||
+    nextReq.mandatory.requireSeatingAvailable === true ||
+    nextReq.mandatory.requireAssistanceAvailable === true;
 
   if (
     isAccessibilityCurrentlyCritical &&
@@ -234,9 +237,12 @@ export function applyConversationalUpdate(
     } else {
       delete nextReq.mandatory.requireWheelchairAccessible;
       delete nextReq.mandatory.requireStepFreeEntry;
+      delete nextReq.mandatory.requireAccessiblePathways;
       delete nextReq.mandatory.requireAccessibleRestroom;
       delete nextReq.mandatory.requireAccessibleParking;
       delete nextReq.mandatory.requireTactilePaving;
+      delete nextReq.mandatory.requireSeatingAvailable;
+      delete nextReq.mandatory.requireAssistanceAvailable;
       if (nextReq.priorities) {
         nextReq.priorities.accessibility = "flexible";
       }

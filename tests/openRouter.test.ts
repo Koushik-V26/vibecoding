@@ -421,11 +421,11 @@ describe("OpenRouter Provider Migration & Tool Calling", () => {
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.status).toBe("ok");
-    expect(data.dataset.totalRecords).toBe(50);
+    expect(data.dataset.totalRecords).toBe(70);
     expect(data.dataset.categories).toEqual({
-      recycling_point: 30,
-      composting_hub: 10,
-      park: 10,
+      recycling_point: 40,
+      composting_hub: 15,
+      park: 15,
     });
     expect(data.llm.verified).toBe(false);
     expect(["groq", "openrouter"]).toContain(data.llm.provider);

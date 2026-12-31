@@ -1,6 +1,31 @@
 import { DAYS_OF_WEEK, type DayOfWeek, type OpeningHours } from "@/types/services";
 import { timeStringToMinutes } from "@/lib/validation/schemas";
-import type { EffectiveDayHours, TimeWindow } from "@/types/tools";
+import type {
+  EffectiveDayHours,
+  ScheduleAvailabilityStatus,
+  TimeWindow,
+} from "@/types/tools";
+
+export const SCHEDULE_AVAILABILITY_LABELS: Record<
+  ScheduleAvailabilityStatus,
+  string
+> = {
+  available_preferred_time: "Available at your preferred time",
+  available_different_time: "Available at a different time",
+  closed_selected_day: "Closed on selected day",
+  unknown_schedule: "Schedule unknown (unverified)",
+  not_specified: "Open (no day/time filter)",
+};
+
+export function isScheduleUnknown(hours: OpeningHours): boolean {
+  return (
+    hours.isUnknown === true ||
+    !Array.isArray(hours.days) ||
+    hours.days.length === 0 ||
+    !hours.openTime ||
+    !hours.closeTime
+  );
+}
 
 export function minutesToTimeString(totalMinutes: number): string {
   const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(totalMinutes)));
@@ -21,7 +46,7 @@ export function getEffectiveDayHours(
   hours: OpeningHours,
   day: DayOfWeek
 ): EffectiveDayHours | null {
-  if (!hours.days.includes(day)) {
+  if (isScheduleUnknown(hours) || !hours.days.includes(day)) {
     return null;
   }
 
@@ -110,6 +135,8 @@ export function getWindowOverlap(
 
 export interface ScheduleEvaluation {
   applicable: boolean;
+  isUnknown: boolean;
+  availabilityStatus: ScheduleAvailabilityStatus;
   dayMatch: boolean;
   timeMatch: boolean;
   exactScheduleMatch: boolean;
@@ -135,10 +162,30 @@ export function evaluateScheduleCompatibility(
     : [];
   const hasDays = uniquePreferredDays.length > 0;
   const hasWindow = preferredWindow !== undefined;
+  const unknown = isScheduleUnknown(hours);
+
+  if (unknown) {
+    return {
+      applicable: hasDays || hasWindow,
+      isUnknown: true,
+      availabilityStatus: "unknown_schedule",
+      dayMatch: false,
+      timeMatch: false,
+      exactScheduleMatch: false,
+      matchingDays: [],
+      exactMatchDays: [],
+      overlapByDay: {},
+      alternateOpenDays: [],
+      scoreNormalized: hasDays || hasWindow ? 0 : null,
+      reason: "Operating days and hours are unknown (unverified).",
+    };
+  }
 
   if (!hasDays && !hasWindow) {
     return {
       applicable: false,
+      isUnknown: false,
+      availabilityStatus: "not_specified",
       dayMatch: true,
       timeMatch: true,
       exactScheduleMatch: true,
@@ -172,18 +219,18 @@ export function evaluateScheduleCompatibility(
     ? matchingDays.filter((d) => overlapByDay[d] !== undefined)
     : matchingDays;
   const timeMatch = !hasWindow || exactMatchDays.length > 0;
-  const anyDayTimeOverlap =
-    hasWindow && Object.keys(overlapByDay).length > 0;
 
   const alternateOpenDays = allEffective
     .map((e) => e.day)
     .filter((d) => !uniquePreferredDays.includes(d));
 
   let scoreNormalized: number;
+  let availabilityStatus: ScheduleAvailabilityStatus;
   let reason: string;
 
   if (dayMatch && timeMatch) {
     scoreNormalized = 1;
+    availabilityStatus = "available_preferred_time";
     if (hasDays && hasWindow) {
       reason = `Open on preferred day(s) (${exactMatchDays.map(formatDayName).join(", ")}) overlapping ${preferredWindow.startTime}–${preferredWindow.endTime}.`;
     } else if (hasDays) {
@@ -192,26 +239,29 @@ export function evaluateScheduleCompatibility(
       reason = `Open during preferred window ${preferredWindow!.startTime}–${preferredWindow!.endTime} on ${Object.keys(overlapByDay).map((d) => formatDayName(d as DayOfWeek)).join(", ")}.`;
     }
   } else if (dayMatch && !timeMatch) {
-    scoreNormalized = 0.5;
+    scoreNormalized = 0.45;
+    availabilityStatus = "available_different_time";
     const altTimeDays = Object.keys(overlapByDay) as DayOfWeek[];
     if (altTimeDays.length > 0) {
       reason = `Open on preferred day(s) (${matchingDays.map(formatDayName).join(", ")}), but outside ${preferredWindow!.startTime}–${preferredWindow!.endTime}. Window matches on ${altTimeDays.map(formatDayName).join(", ")}.`;
     } else {
       reason = `Open on preferred day(s) (${matchingDays.map(formatDayName).join(", ")}), but operating hours do not overlap ${preferredWindow!.startTime}–${preferredWindow!.endTime}.`;
     }
-  } else if (!dayMatch && anyDayTimeOverlap) {
-    scoreNormalized = 0.4;
-    const overlapDays = Object.keys(overlapByDay) as DayOfWeek[];
-    reason = `Closed on preferred day(s) (${uniquePreferredDays.map(formatDayName).join(", ")}), but matches ${preferredWindow!.startTime}–${preferredWindow!.endTime} on ${overlapDays.map(formatDayName).join(", ")}.`;
+  } else if (!dayMatch) {
+    // Closed on the selected day(s): never treat other weekdays' hours as open!
+    scoreNormalized = 0;
+    availabilityStatus = "closed_selected_day";
+    reason = `Closed on selected day(s) (${uniquePreferredDays.map(formatDayName).join(", ")}); open on ${allEffective.map((e) => formatDayName(e.day)).join(", ")}.`;
   } else {
-    scoreNormalized = 0.15;
-    reason = hasDays
-      ? `Closed on preferred day(s) (${uniquePreferredDays.map(formatDayName).join(", ")}); open on ${allEffective.map((e) => formatDayName(e.day)).join(", ")}.`
-      : `Operating hours do not overlap ${preferredWindow!.startTime}–${preferredWindow!.endTime}.`;
+    scoreNormalized = 0.35;
+    availabilityStatus = "available_different_time";
+    reason = `Operating hours do not overlap ${preferredWindow!.startTime}–${preferredWindow!.endTime}.`;
   }
 
   return {
     applicable: true,
+    isUnknown: false,
+    availabilityStatus,
     dayMatch,
     timeMatch,
     exactScheduleMatch: dayMatch && timeMatch,
@@ -271,8 +321,13 @@ export function suggestVisitWindow(
  * Produces a concise human-readable operating hours summary preserving overrides.
  */
 export function formatHoursSummary(hours: OpeningHours): string {
+  if (isScheduleUnknown(hours)) {
+    return hours.notes
+      ? `Schedule unknown (${hours.notes})`
+      : "Schedule unknown (unverified)";
+  }
   const effective = getAllEffectiveHours(hours);
-  if (effective.length === 0) return "No operating hours listed.";
+  if (effective.length === 0) return "Schedule unknown (unverified)";
 
   const dayList =
     effective.length === 7

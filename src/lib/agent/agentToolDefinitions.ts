@@ -28,7 +28,7 @@ export const AGENT_TOOL_DEFINITIONS: GroqToolDefinition[] = [
     function: {
       name: "match_green_services",
       description:
-        "Searches the local synthetic Visakhapatnam green-services dataset (50 records), enforces all mandatory constraints, scores eligible services, computes collective waste coverage, and invokes GreenFlex AI fallback levels 0–3 when exact matches are unavailable.",
+        "Searches the local synthetic Visakhapatnam green-services dataset (70 records), enforces all mandatory constraints, scores eligible services dynamically, computes collective waste coverage, and invokes GreenFlex AI fallback levels 0–3 when exact matches are unavailable.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -54,9 +54,12 @@ export const AGENT_TOOL_DEFINITIONS: GroqToolDefinition[] = [
                   },
                   requireWheelchairAccessible: { type: "boolean" },
                   requireStepFreeEntry: { type: "boolean" },
+                  requireAccessiblePathways: { type: "boolean" },
                   requireAccessibleRestroom: { type: "boolean" },
                   requireAccessibleParking: { type: "boolean" },
                   requireTactilePaving: { type: "boolean" },
+                  requireSeatingAvailable: { type: "boolean" },
+                  requireAssistanceAvailable: { type: "boolean" },
                   mustBeOpenOnDays: {
                     type: "array",
                     items: { type: "string", enum: [...DAYS_OF_WEEK] },

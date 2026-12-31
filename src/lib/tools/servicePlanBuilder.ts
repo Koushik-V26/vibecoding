@@ -13,6 +13,7 @@ import {
   formatDayName,
   getEffectiveDayHours,
   isOpenOnDayAtTime,
+  isScheduleUnknown,
   suggestVisitWindow,
 } from "@/lib/utils/schedule";
 import {
@@ -87,6 +88,7 @@ function pickBestDayForService(
   rec: MatchedServiceRecommendation,
   requirements: UserServiceRequirements
 ): DayOfWeek | null {
+  if (isScheduleUnknown(rec.service.operatingHours)) return null;
   const openDays = rec.service.operatingHours.days;
   if (openDays.length === 0) return null;
 

@@ -104,22 +104,26 @@ export interface DailyHoursOverride {
   label?: string;
 }
 
+export type AccessibilityFlagValue = boolean | "yes" | "no" | "unknown";
+
 export interface OpeningHours {
   days: DayOfWeek[];
-  openTime: string; // 24-hour HH:MM
-  closeTime: string; // 24-hour HH:MM
+  openTime: string; // 24-hour HH:MM ("" when isUnknown is true)
+  closeTime: string; // 24-hour HH:MM ("" when isUnknown is true)
+  isUnknown?: boolean;
   overrides?: DailyHoursOverride[];
   notes?: string;
 }
 
 export interface AccessibilityDetails {
-  wheelchairAccessible: boolean;
-  stepFreeEntry: boolean;
-  accessibleParking: boolean;
-  accessibleRestroom: boolean;
-  tactilePaving: boolean;
-  seatingAvailable: boolean;
-  assistanceAvailable: boolean;
+  wheelchairAccessible: AccessibilityFlagValue;
+  stepFreeEntry: AccessibilityFlagValue;
+  accessiblePathways?: AccessibilityFlagValue;
+  accessibleParking: AccessibilityFlagValue;
+  accessibleRestroom: AccessibilityFlagValue;
+  tactilePaving: AccessibilityFlagValue;
+  seatingAvailable: AccessibilityFlagValue;
+  assistanceAvailable: AccessibilityFlagValue;
   notes?: string;
 }
 
@@ -194,9 +198,12 @@ export interface MandatoryServiceConstraints {
   requiredOrganicWaste?: OrganicWasteCategory[];
   requireWheelchairAccessible?: boolean;
   requireStepFreeEntry?: boolean;
+  requireAccessiblePathways?: boolean;
   requireAccessibleRestroom?: boolean;
   requireAccessibleParking?: boolean;
   requireTactilePaving?: boolean;
+  requireSeatingAvailable?: boolean;
+  requireAssistanceAvailable?: boolean;
   mustBeOpenOnDays?: DayOfWeek[];
   mustBeOpenAtTime?: string; // 24-hour HH:MM
   maxSimulatedDistanceKm?: number; // Optional max travel distance when distance data is supplied
