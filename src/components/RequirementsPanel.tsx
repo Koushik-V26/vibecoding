@@ -67,11 +67,13 @@ interface RequirementsPanelProps {
   onReset: () => void;
 }
 
-const SERVICE_FILTERS: Array<{ value: ServiceCategory | ""; label: string }> = [
+export const DISPOSAL_SERVICE_FILTERS: Array<{
+  value: "" | "recycling_point" | "composting_hub";
+  label: string;
+}> = [
   { value: "", label: "All services" },
   { value: "recycling_point", label: "Recycling" },
   { value: "composting_hub", label: "Composting" },
-  { value: "park", label: "Parks" },
 ];
 
 const TIME_PRESETS: Array<{
@@ -197,16 +199,18 @@ export function RequirementsPanel({
     : 0;
   const totalWasteSelected = selectedRecyclableCount + selectedOrganicCount;
 
-  function handleCategoryChange(nextCategory: ServiceCategory | "") {
+  function handleCategoryChange(
+    nextCategory: "" | "recycling_point" | "composting_hub"
+  ) {
     onChange({
       ...form,
       category: nextCategory,
       requiredRecyclableMaterials:
-        nextCategory === "composting_hub" || nextCategory === "park"
+        nextCategory === "composting_hub"
           ? []
           : form.requiredRecyclableMaterials,
       requiredOrganicWaste:
-        nextCategory === "recycling_point" || nextCategory === "park"
+        nextCategory === "recycling_point"
           ? []
           : form.requiredOrganicWaste,
     });
@@ -283,7 +287,7 @@ export function RequirementsPanel({
                 2. What do you want to dispose of?
               </h2>
               <p className="text-sm text-muted">
-                Choose items you have, or browse accessible parks.
+                Choose the items you want to recycle or compost.
               </p>
             </div>
           </div>
@@ -300,7 +304,7 @@ export function RequirementsPanel({
           role="group"
           aria-label="Filter service type"
         >
-          {SERVICE_FILTERS.map((opt) => {
+          {DISPOSAL_SERVICE_FILTERS.map((opt) => {
             const active = form.category === opt.value;
             return (
               <button
@@ -319,13 +323,6 @@ export function RequirementsPanel({
             );
           })}
         </div>
-
-        {form.category === "park" && (
-          <div className="rounded-xl border border-primary/20 bg-light-green px-4 py-3 text-sm text-ink">
-            We&apos;ll show accessible green parks matching your area, schedule,
-            and accessibility needs.
-          </div>
-        )}
 
         {showRecyclables && (
           <fieldset className="flex flex-col gap-2.5">
