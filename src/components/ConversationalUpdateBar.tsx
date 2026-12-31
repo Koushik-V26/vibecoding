@@ -7,7 +7,7 @@ import {
   type PreferencePriority,
   type UserPriorityConfig,
 } from "@/types/priorities";
-import { ChevronDownIcon, SparklesIcon } from "@/components/Icons";
+import { ChevronDownIcon, InfoIcon, SparklesIcon } from "@/components/Icons";
 
 interface ConversationalUpdateBarProps {
   priorities: UserPriorityConfig;
@@ -34,6 +34,20 @@ const PRIORITY_FIELDS: Array<{
   { key: "extras", label: "Other preferences" },
 ];
 
+const PRIORITY_DESC: Record<PreferencePriority, string> = {
+  critical: "Must match",
+  high: "Strong weight",
+  medium: "Balanced",
+  flexible: "Light weight",
+};
+
+function selectTone(level: PreferencePriority): string {
+  if (level === "critical") return "border-error/50 bg-error-bg text-error-ink";
+  if (level === "high") return "border-primary/50 bg-light-green text-primary";
+  if (level === "medium") return "border-secondary/40 bg-surface text-ink";
+  return "border-border-soft bg-canvas text-muted";
+}
+
 export function ConversationalUpdateBar({
   priorities,
   loading,
@@ -57,28 +71,28 @@ export function ConversationalUpdateBar({
 
   return (
     <section
-      className="flex flex-col gap-3 rounded-2xl border border-emerald-200 bg-white p-4 shadow-xs"
+      className="flex flex-col gap-3 rounded-2xl border border-border-soft bg-surface p-4 sm:p-5"
       aria-label="Update your preferences"
     >
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-2 sm:flex-row sm:items-center"
+        className="flex flex-col gap-2 sm:flex-row sm:items-end"
       >
-        <div className="relative flex-1">
+        <label className="flex flex-1 flex-col gap-1 text-xs font-medium text-ink">
+          <span>Update your request</span>
           <input
             type="text"
             value={message}
             disabled={loading}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Update in plain English — e.g. 'Try Madhurawada', 'Also recycle glass', 'Monthly plan'"
-            aria-label="Update requirements conversationally"
-            className="w-full rounded-xl border border-stone-300 bg-stone-50/70 px-4 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-600/15"
+            placeholder="E.g. 'Try Madhurawada', 'Also recycle glass', or 'Monthly plan'"
+            className="min-h-[42px] w-full rounded-xl border border-border-soft bg-canvas px-4 py-2 text-sm text-ink placeholder:text-muted/80 transition focus:bg-surface"
           />
-        </div>
+        </label>
         <button
           type="submit"
           disabled={loading || !message.trim()}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-50"
+          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-surface transition hover:bg-primary-hover disabled:opacity-50"
         >
           <SparklesIcon className="h-4 w-4" />
           <span>Update</span>
@@ -86,29 +100,38 @@ export function ConversationalUpdateBar({
       </form>
 
       {updateFeedback && (
-        <p className="text-xs text-emerald-900">{updateFeedback}</p>
+        <p className="text-xs text-primary" role="status">
+          {updateFeedback}
+        </p>
       )}
 
       {pendingConfirmation && (
         <div
           role="alertdialog"
           aria-label="Confirm relaxing critical requirement"
-          className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+          className="rounded-xl border border-warning/45 bg-warning-bg p-4 text-sm text-warning-ink"
         >
-          <p className="font-semibold">Confirm requirement change</p>
-          <p className="mt-1 text-xs leading-relaxed">
-            {pendingConfirmation.message}
-          </p>
-          <p className="mt-1 text-[11px] text-amber-900/80">
-            Change: {pendingConfirmation.previousValue} →{" "}
-            {pendingConfirmation.proposedValue}
-          </p>
+          <div className="flex items-start gap-2">
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+            <div>
+              <p className="font-semibold text-ink">
+                Confirm requirement change
+              </p>
+              <p className="mt-1 text-xs leading-relaxed">
+                {pendingConfirmation.message}
+              </p>
+              <p className="mt-1 text-[11px] text-muted">
+                Change: {pendingConfirmation.previousValue} →{" "}
+                {pendingConfirmation.proposedValue}
+              </p>
+            </div>
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               disabled={loading}
               onClick={onConfirmRelaxation}
-              className="rounded-lg bg-amber-800 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-900"
+              className="min-h-[38px] rounded-lg bg-warning px-4 py-1.5 text-xs font-semibold text-surface transition hover:opacity-90"
             >
               Confirm
             </button>
@@ -116,7 +139,7 @@ export function ConversationalUpdateBar({
               type="button"
               disabled={loading}
               onClick={onCancelRelaxation}
-              className="rounded-lg border border-amber-300 bg-white px-3.5 py-1.5 text-xs font-medium text-amber-950 transition hover:bg-amber-100"
+              className="min-h-[38px] rounded-lg border border-warning/40 bg-surface px-4 py-1.5 text-xs font-medium text-ink transition hover:bg-canvas"
             >
               Cancel
             </button>
@@ -124,12 +147,12 @@ export function ConversationalUpdateBar({
         </div>
       )}
 
-      <div className="border-t border-stone-100 pt-2">
+      <div className="border-t border-border-soft pt-2">
         <button
           type="button"
           onClick={() => setShowPriorities((prev) => !prev)}
           aria-expanded={showPriorities}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 transition hover:text-emerald-950"
+          className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-primary transition hover:text-primary-hover"
         >
           <span>Adjust priority levels</span>
           <ChevronDownIcon
@@ -141,43 +164,52 @@ export function ConversationalUpdateBar({
 
         {showPriorities && (
           <div className="mt-3 flex flex-col gap-3">
-            <p className="text-xs text-stone-500">
-              <strong>Critical</strong> excludes any service that doesn&apos;t
-              meet the rule. <strong>High</strong>, <strong>Medium</strong>, and{" "}
-              <strong>Flexible</strong> adjust how eligible options are ranked.
+            <p className="text-xs text-muted">
+              <strong className="text-error-ink">Critical</strong> excludes
+              non-matching locations.{" "}
+              <strong className="text-primary">High</strong>,{" "}
+              <strong className="text-ink">Medium</strong>, and{" "}
+              <strong className="text-muted">Flexible</strong> weight eligible
+              options.
             </p>
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {PRIORITY_FIELDS.map(({ key, label }) => (
-                <label
-                  key={key}
-                  className="flex flex-col gap-1 text-xs font-medium text-stone-700"
-                >
-                  <span>{label}</span>
-                  <select
-                    value={priorities[key] ?? "medium"}
-                    onChange={(e) =>
-                      onChangePriorities({
-                        ...priorities,
-                        [key]: e.target.value as PreferencePriority,
-                      })
-                    }
-                    className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs capitalize text-stone-900"
+              {PRIORITY_FIELDS.map(({ key, label }) => {
+                const val = priorities[key] ?? "medium";
+                return (
+                  <label
+                    key={key}
+                    className="flex flex-col gap-1 text-xs font-medium text-ink"
                   >
-                    {PRIORITY_LEVELS.map((level) => (
-                      <option key={level} value={level}>
-                        {level}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
+                    <span>{label}</span>
+                    <select
+                      value={val}
+                      onChange={(e) =>
+                        onChangePriorities({
+                          ...priorities,
+                          [key]: e.target.value as PreferencePriority,
+                        })
+                      }
+                      className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-semibold capitalize ${selectTone(val)}`}
+                    >
+                      {PRIORITY_LEVELS.map((level) => (
+                        <option key={level} value={level}>
+                          {level}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="text-[11px] font-normal text-muted">
+                      {PRIORITY_DESC[val]}
+                    </span>
+                  </label>
+                );
+              })}
             </div>
             <div>
               <button
                 type="button"
                 disabled={loading}
                 onClick={onRecalculatePriorities}
-                className="rounded-xl border border-emerald-700 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100 disabled:opacity-50"
+                className="min-h-[40px] rounded-xl border border-primary bg-light-green px-4 py-2 text-xs font-semibold text-primary transition hover:bg-primary hover:text-surface disabled:opacity-50"
               >
                 Recalculate recommendations
               </button>

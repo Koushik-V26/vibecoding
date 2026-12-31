@@ -19,7 +19,12 @@ import { ConversationalUpdateBar } from "@/components/ConversationalUpdateBar";
 import { GreenFlexPanel } from "@/components/GreenFlexPanel";
 import { ServicePlanView } from "@/components/ServicePlanView";
 import { ExecutionLogPanel } from "@/components/ExecutionLogPanel";
-import { ArrowLeftIcon, LeafIcon } from "@/components/Icons";
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  InfoIcon,
+  LeafIcon,
+} from "@/components/Icons";
 
 interface InitialHealthInfo {
   totalRecords: number;
@@ -365,52 +370,52 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
   const isAiConnected = response
     ? response.mode === "ai_connected"
     : initialHealth.aiConfigured;
-  const statusShortLabel = isAiConnected
-    ? "AI Agent Connected"
-    : "Local Demo Mode — AI not connected";
+  const statusShortLabel = response
+    ? response.modeLabel
+    : initialHealth.modeLabel;
 
   return (
-    <div className="min-h-screen bg-[#f5f9f6] text-stone-900">
+    <div className="min-h-screen bg-canvas text-ink">
       {/* Compact Header & Hero */}
-      <header className="border-b border-emerald-900/8 bg-white">
+      <header className="border-b border-border-soft bg-surface">
         <div className="mx-auto max-w-4xl px-5 py-6 sm:px-6 sm:py-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-xs">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-surface">
                 <LeafIcon className="h-5 w-5" />
               </span>
               <div>
-                <h1 className="text-xl font-bold tracking-tight text-emerald-950 sm:text-2xl">
+                <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                   Green Services Assistant
                 </h1>
-                <p className="text-sm text-emerald-800/80">
+                <p className="text-sm text-secondary">
                   Make every green choice count.
                 </p>
               </div>
             </div>
 
-            {/* Unobtrusive AI availability indicator */}
+            {/* Status badge using both icon and text (never color alone) */}
             <div
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium ${
                 isAiConnected
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "bg-stone-100 text-stone-600"
+                  ? "border-primary/25 bg-light-green text-primary"
+                  : "border-warning/35 bg-warning-bg text-warning-ink"
               }`}
+              role="status"
             >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  isAiConnected ? "bg-emerald-600" : "bg-amber-500"
-                }`}
-                aria-hidden="true"
-              />
+              {isAiConnected ? (
+                <CheckIcon className="h-3.5 w-3.5" />
+              ) : (
+                <InfoIcon className="h-3.5 w-3.5" />
+              )}
               <span>{statusShortLabel}</span>
             </div>
           </div>
 
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
-            Tell us your area, what you want to recycle or compost, and any
-            accessibility needs. We&apos;ll match you with the best local
-            options and put together a simple plan.
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            Choose your area, the items you want to recycle or compost, and any
+            accessibility requirements. We&apos;ll find the best local options
+            and prepare a simple plan.
           </p>
         </div>
       </header>
@@ -420,9 +425,10 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
         {apiError && (
           <div
             role="alert"
-            className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+            className="mb-6 flex items-start gap-2.5 rounded-xl border border-error/35 bg-error-bg px-4 py-3 text-sm text-error-ink"
           >
-            {apiError}
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-error" />
+            <span>{apiError}</span>
           </div>
         )}
 
@@ -439,12 +445,16 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
         )}
 
         {view === "results" && loading && (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-emerald-100 bg-white p-12 text-center shadow-xs">
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border-soft bg-surface p-12 text-center"
+          >
             <span
-              className="h-6 w-6 animate-spin rounded-full border-2 border-emerald-200 border-t-emerald-700"
+              className="h-6 w-6 animate-spin rounded-full border-2 border-light-green border-t-primary"
               aria-hidden="true"
             />
-            <p className="text-sm font-medium text-emerald-950">
+            <p className="text-sm font-medium text-ink">
               Updating your green service options...
             </p>
           </div>
@@ -454,39 +464,44 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
           <div className="flex flex-col gap-6">
             {/* Results Header Summary */}
             <section className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-stone-900">
+              <div className="min-w-0 flex-1">
+                <h2 className="text-2xl font-semibold tracking-tight text-ink">
                   Here are your green service options.
                 </h2>
-                <p className="mt-1 text-sm text-stone-600">
+                <p className="mt-1 text-sm text-muted">
                   {summarizeRequest(form)}
                 </p>
-                {response.mode === "ai_connected" && response.assistantSummary && (
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-emerald-950/90">
-                    {response.assistantSummary
-                      .replace(/\*\*/g, "")
-                      .replace(/\*([^*\n]+)\*/g, "$1")}
-                  </p>
-                )}
+                {response.mode === "ai_connected" &&
+                  response.assistantSummary && (
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink">
+                      {response.assistantSummary
+                        .replace(/\*\*/g, "")
+                        .replace(/\*([^*\n]+)\*/g, "$1")}
+                    </p>
+                  )}
               </div>
               <button
                 type="button"
                 onClick={() => setView("form")}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition hover:border-emerald-400 hover:bg-emerald-50/60"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-border-soft bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:border-primary/40 hover:bg-light-green"
               >
                 <ArrowLeftIcon className="h-4 w-4" />
                 <span>Change answers</span>
               </button>
             </section>
 
-            {/* Unobtrusive connection warning if Groq failed/unconfigured */}
+            {/* Honest connection warning when running in Local Demo fallback */}
             {response.connectionWarning && (
-              <p className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-950">
-                {response.connectionWarning}
-              </p>
+              <div
+                role="status"
+                className="flex items-start gap-2.5 rounded-xl border border-warning/35 bg-warning-bg px-4 py-3 text-xs leading-relaxed text-warning-ink"
+              >
+                <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                <span>{response.connectionWarning}</span>
+              </div>
             )}
 
-            {/* Conversational requirement updater & live priority controls */}
+            {/* Conversational requirement updater & priority controls */}
             <ConversationalUpdateBar
               priorities={form.priorities}
               loading={loading}
@@ -505,12 +520,14 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
               }}
               onChangePriorities={handleChangePriorities}
               onRecalculatePriorities={() => {
-                setUpdateFeedback("Recalculated recommendations using your updated priority levels.");
+                setUpdateFeedback(
+                  "Recalculated recommendations using your updated priority levels."
+                );
                 void executeDiscovery(form);
               }}
             />
 
-            {/* 5 & 6. Best recommendation + expandable alternatives + conflicts */}
+            {/* Best recommendation + expandable alternatives + conflicts */}
             <RecommendationsDashboard
               matches={response.matches}
               onRequestRelaxConstraint={(constraint) => {
@@ -550,7 +567,7 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
               }}
             />
 
-            {/* 7. Smart alternatives when needed */}
+            {/* Smart alternatives when fallback triggered */}
             <GreenFlexPanel
               greenFlex={response.matches.greenFlex}
               selectedAlternativeId={response.selectedAlternativeId}
@@ -560,10 +577,10 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
               }
             />
 
-            {/* 8. Personalized service schedule */}
+            {/* Personalized service schedule */}
             {response.plan && <ServicePlanView plan={response.plan} />}
 
-            {/* 9. Collapsible execution log */}
+            {/* Collapsible execution log */}
             <ExecutionLogPanel
               logs={response.executionLog}
               toolCallsExecuted={response.toolCallsExecuted}
@@ -573,9 +590,9 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
         )}
       </main>
 
-      {/* 10. Small synthetic dataset disclaimer in footer */}
-      <footer className="mt-10 border-t border-emerald-900/8 bg-white py-6">
-        <div className="mx-auto max-w-4xl px-5 text-center text-xs leading-relaxed text-stone-500 sm:px-6">
+      {/* Subtle footer disclosure */}
+      <footer className="mt-10 border-t border-border-soft bg-surface py-6">
+        <div className="mx-auto max-w-4xl px-5 text-center text-xs leading-relaxed text-muted sm:px-6">
           Demo disclaimer: All {initialHealth.totalRecords} Visakhapatnam
           locations shown in this app are fictional sample records created for
           demonstration purposes. They do not represent verified real-world

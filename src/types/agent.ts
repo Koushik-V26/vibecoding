@@ -29,7 +29,7 @@ export interface AgentRequestPayload {
 
 export interface ExecutedToolSummary {
   name: "match_green_services" | "build_service_plan";
-  source: "groq_tool_call" | "local_demo";
+  source: "openrouter_tool_call" | "groq_tool_call" | "local_demo";
   argumentsValid: boolean;
   summary: string;
 }
@@ -37,8 +37,11 @@ export interface ExecutedToolSummary {
 export interface AgentResponsePayload {
   ok: boolean;
   mode: AgentMode;
-  modeLabel: "AI Agent Connected" | "Local Demo Mode — AI not connected";
-  provider: "groq" | "local";
+  modeLabel:
+    | "OpenRouter AI Connected"
+    | "AI Agent Connected"
+    | "Local Demo Mode — AI not connected";
+  provider: "openrouter" | "groq" | "local";
   model?: string;
   connectionWarning?: string;
   assistantSummary: string;

@@ -1,12 +1,20 @@
 import { z } from "zod";
-import type { GreenService, LocalityMap, UserServiceRequirements } from "@/types/services";
+import type {
+  GreenService,
+  LocalityMap,
+  UserServiceRequirements,
+} from "@/types/services";
 import type {
   AgentLogEntry,
   AgentRequestPayload,
   AgentResponsePayload,
   ExecutedToolSummary,
 } from "@/types/agent";
-import type { DirectoryMatchResult, ServicePlanOptions, ServicePlanResult } from "@/types/tools";
+import type {
+  DirectoryMatchResult,
+  ServicePlanOptions,
+  ServicePlanResult,
+} from "@/types/tools";
 import { matchGreenServices } from "@/lib/tools/directoryMatcher";
 import { buildServicePlan } from "@/lib/tools/servicePlanBuilder";
 import { SYNTHETIC_DISCLAIMER } from "@/lib/tools/matchingEngine";
@@ -25,10 +33,18 @@ import {
 import {
   GroqClientError,
   callGroqChatCompletions,
-  getGroqConfig,
   type GroqConfig,
   type GroqMessage,
 } from "@/lib/agent/groqClient";
+import {
+  OpenRouterClientError,
+  callOpenRouterChatCompletions,
+  type OpenRouterConfig,
+} from "@/lib/agent/openRouterClient";
+import {
+  getActiveLlmConfig,
+  type ActiveLlmConfig,
+} from "@/lib/agent/llmProvider";
 
 const MAX_TOOL_ITERATIONS = 5;
 
@@ -37,7 +53,7 @@ Rules you MUST strictly follow:
 1. Always invoke the "match_green_services" tool first to search the local synthetic dataset. Never guess or invent facilities, opening hours, accepted materials, scores, or accessibility details.
 2. When a weekly or monthly plan is requested, invoke the "build_service_plan" tool after "match_green_services".
 3. Never claim a visit is booked or reserved. Never invent distances, travel times, phone numbers, street addresses, or ratings.
-4. Clearly preserve mandatory constraints (especially wheelchair accessibility and waste acceptance).
+4. Clearly preserve mandatory/critical constraints (especially wheelchair accessibility and waste acceptance).
 5. In your final response, write a concise, helpful 2–4 sentence summary grounded strictly in the tool outputs, including a brief reminder that records are fictional synthetic sample data.`;
 
 const MatchToolArgsSchema = z
@@ -55,7 +71,9 @@ const PlanToolArgsSchema = z
 export interface AgentOrchestratorOptions {
   services?: GreenService[];
   localityMap?: LocalityMap;
+  openRouterConfig?: OpenRouterConfig;
   groqConfig?: GroqConfig;
+  llmConfig?: ActiveLlmConfig;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
 }
@@ -133,7 +151,10 @@ function buildDeterministicSummary(
     );
   }
 
-  if (matches.greenFlex.fallbackTriggered && matches.greenFlex.alternatives.length > 0) {
+  if (
+    matches.greenFlex.fallbackTriggered &&
+    matches.greenFlex.alternatives.length > 0
+  ) {
     parts.push(
       `GreenFlex AI surfaced ${matches.greenFlex.alternatives.length} alternative(s) without relaxing mandatory constraints.`
     );
@@ -183,14 +204,15 @@ function buildEmptyInvalidMatchResult(errors: string[]): DirectoryMatchResult {
   };
 }
 
-/**
- * Executes deterministic local tools cleanly without claiming AI invocation.
- */
 function runLocalDemoWorkflow(
   requirements: UserServiceRequirements,
   planOptions: ServicePlanOptions | undefined,
   selectedAlternativeId: string | undefined,
-  datasetOpts: { services?: GreenService[]; localityMap?: LocalityMap },
+  datasetOpts: {
+    services?: GreenService[];
+    localityMap?: LocalityMap;
+    distanceMap?: Record<string, number>;
+  },
   log: ReturnType<typeof createAgentLogRecorder>,
   connectionWarning: string
 ): AgentResponsePayload {
@@ -257,7 +279,9 @@ function runLocalDemoWorkflow(
   };
 }
 
-function safeParseJson(raw: string): { ok: true; value: unknown } | { ok: false; error: string } {
+function safeParseJson(
+  raw: string
+): { ok: true; value: unknown } | { ok: false; error: string } {
   try {
     return { ok: true, value: JSON.parse(raw) };
   } catch {
@@ -265,11 +289,40 @@ function safeParseJson(raw: string): { ok: true; value: unknown } | { ok: false;
   }
 }
 
+function resolveRequestedProviderConfig(
+  options: AgentOrchestratorOptions
+): ActiveLlmConfig {
+  if (options.llmConfig) return options.llmConfig;
+  if (options.openRouterConfig) {
+    return {
+      provider: "openrouter",
+      apiKey: options.openRouterConfig.apiKey,
+      model: options.openRouterConfig.model,
+      configured: options.openRouterConfig.configured,
+      appUrl: options.openRouterConfig.appUrl,
+      modeLabel: options.openRouterConfig.configured
+        ? "OpenRouter AI Connected"
+        : "Local Demo Mode — AI not connected",
+    };
+  }
+  if (options.groqConfig) {
+    return {
+      provider: options.groqConfig.provider,
+      apiKey: options.groqConfig.apiKey,
+      model: options.groqConfig.model,
+      configured: options.groqConfig.configured,
+      modeLabel: options.groqConfig.configured
+        ? "AI Agent Connected"
+        : "Local Demo Mode — AI not connected",
+    };
+  }
+  return getActiveLlmConfig();
+}
+
 /**
- * Orchestrates the Green Services Assistant workflow:
- * 1. Validates structured request payload via Zod.
- * 2. Runs genuine Groq OpenAI-compatible function calling when configured.
- * 3. Falls back honestly to Local Demo Mode when key is missing or provider fails.
+ * Orchestrates the Green Services Assistant workflow using OpenRouter as the
+ * primary provider (with Groq retained as explicit rollback via LLM_PROVIDER=groq)
+ * and deterministic Local Demo Mode as an honest fallback.
  */
 export async function runGreenServicesAgent(
   rawRequest: AgentRequestPayload,
@@ -296,7 +349,8 @@ export async function runGreenServicesAgent(
       mode: "local_demo",
       modeLabel: "Local Demo Mode — AI not connected",
       provider: "local",
-      assistantSummary: "Request validation failed. Please review your form inputs.",
+      assistantSummary:
+        "Request validation failed. Please review your form inputs.",
       matches: buildEmptyInvalidMatchResult(errors),
       plan: null,
       toolCallsExecuted: [],
@@ -338,17 +392,25 @@ export async function runGreenServicesAgent(
       "Validated requirements and planning options against existing Zod schemas.",
   });
 
-  const groqConfig = options.groqConfig ?? getGroqConfig();
+  const activeConfig = resolveRequestedProviderConfig(options);
 
-  if (!groqConfig.configured || !groqConfig.apiKey) {
+  if (
+    (activeConfig.provider !== "openrouter" &&
+      activeConfig.provider !== "groq") ||
+    !activeConfig.configured ||
+    !activeConfig.apiKey
+  ) {
     const warning =
-      groqConfig.provider !== "groq"
-        ? `Unsupported LLM_PROVIDER "${groqConfig.provider}". Running deterministic local tools instead.`
-        : "GROQ_API_KEY is not configured. Running deterministic local tools without an LLM.";
+      activeConfig.provider === "openrouter"
+        ? "OPENROUTER_API_KEY is not configured. Running deterministic local tools without an LLM."
+        : activeConfig.provider === "groq"
+          ? "GROQ_API_KEY is not configured. Running deterministic local tools without an LLM."
+          : `Unsupported LLM_PROVIDER "${activeConfig.provider}". Running deterministic local tools instead.`;
+
     log.record({
       toolName: "ai_agent",
       action: "check_provider_config",
-      inputSummary: `provider=${groqConfig.provider}`,
+      inputSummary: `provider=${activeConfig.provider}`,
       resultSummary: "LLM not configured — Local Demo Mode active",
       status: "warning",
       explanation: warning,
@@ -363,7 +425,12 @@ export async function runGreenServicesAgent(
     );
   }
 
-  // Live Groq OpenAI-compatible tool-calling loop.
+  const isOpenRouter = activeConfig.provider === "openrouter";
+  const providerDisplay = isOpenRouter ? "OpenRouter" : "Groq";
+  const toolSource: "openrouter_tool_call" | "groq_tool_call" = isOpenRouter
+    ? "openrouter_tool_call"
+    : "groq_tool_call";
+
   const userPrompt = [
     "Find suitable local green services using the structured requirements below.",
     `Requirements JSON: ${JSON.stringify(requirements)}`,
@@ -390,25 +457,35 @@ export async function runGreenServicesAgent(
 
   log.record({
     toolName: "ai_agent",
-    action: "invoke_groq_agent",
-    inputSummary: `model=${groqConfig.model}, maxIterations=${MAX_TOOL_ITERATIONS}`,
-    resultSummary: "Starting Groq tool-calling session",
+    action: isOpenRouter ? "invoke_openrouter_agent" : "invoke_groq_agent",
+    inputSummary: `provider=${activeConfig.provider}, model=${activeConfig.model}, maxIterations=${MAX_TOOL_ITERATIONS}`,
+    resultSummary: `Starting ${providerDisplay} tool-calling session`,
     status: "success",
-    explanation:
-      "Sent validated requirements and executable tool definitions to Groq Chat Completions API.",
+    explanation: `Sent validated requirements and executable tool definitions to ${providerDisplay} Chat Completions API.`,
   });
 
   try {
     for (let iteration = 0; iteration < MAX_TOOL_ITERATIONS; iteration++) {
-      const response = await callGroqChatCompletions({
-        apiKey: groqConfig.apiKey,
-        model: groqConfig.model,
-        messages,
-        tools: AGENT_TOOL_DEFINITIONS,
-        toolChoice: "auto",
-        timeoutMs: options.timeoutMs,
-        fetchImpl: options.fetchImpl,
-      });
+      const response = isOpenRouter
+        ? await callOpenRouterChatCompletions({
+            apiKey: activeConfig.apiKey,
+            model: activeConfig.model,
+            messages,
+            tools: AGENT_TOOL_DEFINITIONS,
+            toolChoice: "auto",
+            appUrl: activeConfig.appUrl,
+            timeoutMs: options.timeoutMs,
+            fetchImpl: options.fetchImpl,
+          })
+        : await callGroqChatCompletions({
+            apiKey: activeConfig.apiKey,
+            model: activeConfig.model,
+            messages,
+            tools: AGENT_TOOL_DEFINITIONS,
+            toolChoice: "auto",
+            timeoutMs: options.timeoutMs,
+            fetchImpl: options.fetchImpl,
+          });
 
       const assistantMsg = response.choices[0].message;
       const toolCalls = assistantMsg.tool_calls ?? [];
@@ -425,7 +502,7 @@ export async function runGreenServicesAgent(
           toolName: "ai_agent",
           action: "generate_response",
           inputSummary: `iteration=${iteration + 1}`,
-          resultSummary: "Final summary received from Groq",
+          resultSummary: `Final summary received from ${providerDisplay}`,
           status: "success",
           explanation:
             "Model produced a natural-language summary strictly after tool outputs.",
@@ -441,7 +518,7 @@ export async function runGreenServicesAgent(
               tc.function.name === "build_service_plan"
                 ? "build_service_plan"
                 : "match_green_services",
-            source: "groq_tool_call",
+            source: toolSource,
             argumentsValid: false,
             summary: parsedJson.error,
           });
@@ -469,7 +546,7 @@ export async function runGreenServicesAgent(
               .join("; ");
             toolCallsExecuted.push({
               name: "match_green_services",
-              source: "groq_tool_call",
+              source: toolSource,
               argumentsValid: false,
               summary: `Rejected invalid arguments: ${errMsg}`,
             });
@@ -496,6 +573,9 @@ export async function runGreenServicesAgent(
           const safeRequirements: UserServiceRequirements = {
             ...validArgs.data.requirements,
             mandatory: requirements.mandatory,
+            ...(requirements.priorities
+              ? { priorities: requirements.priorities }
+              : {}),
           };
 
           const executed = matchGreenServices(safeRequirements, datasetOpts);
@@ -508,7 +588,7 @@ export async function runGreenServicesAgent(
 
           toolCallsExecuted.push({
             name: "match_green_services",
-            source: "groq_tool_call",
+            source: toolSource,
             argumentsValid: true,
             summary: `${realMatches.recommendations.length} eligible service(s); ${realMatches.wasteCoverage.coveredMaterials.length}/${realMatches.wasteCoverage.requiredMaterials.length} material(s) covered.`,
           });
@@ -519,8 +599,7 @@ export async function runGreenServicesAgent(
             inputSummary: "match_green_services",
             resultSummary: `Executed matcher (${realMatches.recommendations.length} matches)`,
             status: "success",
-            explanation:
-              "Groq invoked match_green_services; server executed real deterministic matcher preserving all mandatory constraints.",
+            explanation: `${providerDisplay} invoked match_green_services; server executed real deterministic matcher preserving all mandatory constraints.`,
           });
 
           messages.push({
@@ -536,7 +615,7 @@ export async function runGreenServicesAgent(
               .join("; ");
             toolCallsExecuted.push({
               name: "build_service_plan",
-              source: "groq_tool_call",
+              source: toolSource,
               argumentsValid: false,
               summary: `Rejected invalid arguments: ${errMsg}`,
             });
@@ -574,11 +653,15 @@ export async function runGreenServicesAgent(
             ...validArgs.data.options,
             ...(planOptions ? { cadence: planOptions.cadence } : {}),
           };
-          realPlan = buildServicePlan(requirements, realMatches, effectivePlanOpts);
+          realPlan = buildServicePlan(
+            requirements,
+            realMatches,
+            effectivePlanOpts
+          );
 
           toolCallsExecuted.push({
             name: "build_service_plan",
-            source: "groq_tool_call",
+            source: toolSource,
             argumentsValid: true,
             summary: `${realPlan.visits.length} ${realPlan.cadence} visit(s) scheduled.`,
           });
@@ -589,8 +672,7 @@ export async function runGreenServicesAgent(
             inputSummary: "build_service_plan",
             resultSummary: `Executed planner (${realPlan.visits.length} visits)`,
             status: "success",
-            explanation:
-              "Groq invoked build_service_plan; server executed real deterministic planner inside dataset operating hours.",
+            explanation: `${providerDisplay} invoked build_service_plan; server executed real deterministic planner inside dataset operating hours.`,
           });
 
           messages.push({
@@ -618,14 +700,13 @@ export async function runGreenServicesAgent(
       }
     }
 
-    // If Groq never successfully invoked the matcher, be honest and do not fake AI success.
+    // If model never completed a valid matcher tool call, fall back honestly.
     if (!realMatches) {
-      const warning =
-        "Groq responded without completing a valid match_green_services tool call. Executed local deterministic tools instead.";
+      const warning = `${providerDisplay} responded without completing a valid match_green_services tool call. Executed local deterministic tools instead.`;
       log.record({
         toolName: "ai_agent",
         action: "incomplete_tool_workflow",
-        inputSummary: `model=${groqConfig.model}`,
+        inputSummary: `provider=${activeConfig.provider}, model=${activeConfig.model}`,
         resultSummary: "Fallback to Local Demo Mode",
         status: "warning",
         explanation: warning,
@@ -640,7 +721,6 @@ export async function runGreenServicesAgent(
       );
     }
 
-    // If planOptions was requested and Groq skipped calling build_service_plan, run it deterministically and note clearly.
     let warning: string | undefined;
     if (planOptions && !realPlan) {
       realPlan = buildServicePlan(requirements, realMatches, planOptions);
@@ -663,9 +743,11 @@ export async function runGreenServicesAgent(
     return {
       ok: true,
       mode: "ai_connected",
-      modeLabel: "AI Agent Connected",
-      provider: "groq",
-      model: groqConfig.model,
+      modeLabel: isOpenRouter
+        ? "OpenRouter AI Connected"
+        : "AI Agent Connected",
+      provider: isOpenRouter ? "openrouter" : "groq",
+      model: activeConfig.model,
       connectionWarning: warning,
       assistantSummary:
         finalAssistantText ??
@@ -678,19 +760,20 @@ export async function runGreenServicesAgent(
       syntheticDisclaimer: SYNTHETIC_DISCLAIMER,
     };
   } catch (err) {
-    const groqErr =
-      err instanceof GroqClientError
-        ? err
-        : new GroqClientError(
-            "PROVIDER_ERROR",
-            "Groq AI request failed unexpectedly."
-          );
+    const code =
+      err instanceof OpenRouterClientError || err instanceof GroqClientError
+        ? err.code
+        : "PROVIDER_ERROR";
+    const msg =
+      err instanceof OpenRouterClientError || err instanceof GroqClientError
+        ? err.message
+        : `${providerDisplay} AI request failed unexpectedly.`;
 
-    const warning = `Groq unavailable (${groqErr.code}): ${groqErr.message} Running in Local Demo Mode.`;
+    const warning = `${providerDisplay} unavailable (${code}): ${msg} Running in Local Demo Mode.`;
     log.record({
       toolName: "ai_agent",
       action: "provider_error",
-      inputSummary: `code=${groqErr.code}`,
+      inputSummary: `provider=${activeConfig.provider}, code=${code}`,
       resultSummary: "Falling back to Local Demo Mode",
       status: "warning",
       explanation: warning,

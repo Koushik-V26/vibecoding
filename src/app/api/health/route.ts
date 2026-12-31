@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getActiveLlmConfig } from "@/lib/agent/llmProvider";
 import { getGroqConfig } from "@/lib/agent/groqClient";
 import {
   getCategoryCounts,
@@ -9,7 +10,8 @@ import {
 export async function GET() {
   try {
     const services = getGreenServices();
-    const groqConfig = getGroqConfig();
+    const activeLlm = getActiveLlmConfig();
+    const groqRollback = getGroqConfig();
 
     return NextResponse.json(
       {
@@ -22,12 +24,11 @@ export async function GET() {
           localities: getLocalityCounts(services),
         },
         llm: {
-          provider: groqConfig.provider,
-          model: groqConfig.model,
-          configured: groqConfig.configured,
-          modeLabel: groqConfig.configured
-            ? "AI Agent Connected"
-            : "Local Demo Mode — AI not connected",
+          provider: activeLlm.provider,
+          model: activeLlm.model,
+          configured: activeLlm.configured,
+          modeLabel: activeLlm.modeLabel,
+          fallbackProviders: groqRollback.configured ? ["groq"] : [],
         },
       },
       {

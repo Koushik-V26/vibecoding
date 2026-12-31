@@ -23,6 +23,7 @@ import {
   AccessibilityIcon,
   CalendarIcon,
   ChevronDownIcon,
+  InfoIcon,
   LeafIcon,
   MapPinIcon,
 } from "@/components/Icons";
@@ -114,6 +115,20 @@ const ACCESSIBILITY_OPTIONS = [
   ["requireTactilePaving", "Tactile paving"],
 ] as const;
 
+const PRIORITY_HELP: Record<PreferencePriority, string> = {
+  critical: "Must match (hard filter)",
+  high: "Strong ranking weight",
+  medium: "Balanced ranking weight",
+  flexible: "Light ranking weight",
+};
+
+function getPrioritySelectBorder(level: PreferencePriority): string {
+  if (level === "critical") return "border-error/50 bg-error-bg text-error-ink";
+  if (level === "high") return "border-primary/50 bg-light-green text-primary";
+  if (level === "medium") return "border-secondary/40 bg-surface text-ink";
+  return "border-border-soft bg-canvas text-muted";
+}
+
 function toggleItem<T extends string>(list: T[], item: T): T[] {
   return list.includes(item)
     ? list.filter((entry) => entry !== item)
@@ -175,29 +190,27 @@ export function RequirementsPanel({
         e.preventDefault();
         onSubmit();
       }}
-      className="flex flex-col gap-6 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm sm:p-8"
+      className="flex flex-col gap-7 rounded-2xl border border-border-soft bg-surface p-6 sm:p-8"
       aria-label="Find green services form"
     >
       {/* Section 1: Where do you live? */}
       <section className="flex flex-col gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-light-green text-primary">
             <MapPinIcon className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-stone-900">
+            <h2 className="text-base font-semibold text-ink">
               1. Where do you live?
             </h2>
-            <p className="text-sm text-stone-500">
-              We&apos;ll prioritize options in your area first.
+            <p className="text-sm text-muted">
+              Optional. We&apos;ll prioritize locations in your area first.
             </p>
           </div>
         </div>
 
         <label className="flex flex-col gap-1.5 sm:max-w-sm">
-          <span className="text-sm font-medium text-stone-700">
-            Choose your area
-          </span>
+          <span className="text-sm font-medium text-ink">Choose your area</span>
           <select
             value={form.preferredLocality}
             onChange={(e) =>
@@ -206,7 +219,7 @@ export function RequirementsPanel({
                 preferredLocality: e.target.value as Locality | "",
               })
             }
-            className="rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 outline-none transition hover:border-emerald-400 focus:border-emerald-600 focus:ring-3 focus:ring-emerald-600/15"
+            className="min-h-[44px] rounded-xl border border-border-soft bg-surface px-4 py-2.5 text-sm text-ink transition hover:border-secondary"
           >
             <option value="">Any area in Visakhapatnam</option>
             {LOCALITIES.map((locality) => (
@@ -218,33 +231,32 @@ export function RequirementsPanel({
         </label>
       </section>
 
-      <hr className="border-stone-100" />
+      <hr className="border-border-soft" />
 
       {/* Section 2: What do you want to dispose of? */}
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-light-green text-primary">
               <LeafIcon className="h-4 w-4" />
             </span>
             <div>
-              <h2 className="text-base font-semibold text-stone-900">
+              <h2 className="text-base font-semibold text-ink">
                 2. What do you want to dispose of?
               </h2>
-              <p className="text-sm text-stone-500">
-                Pick the items you have, or browse accessible parks.
+              <p className="text-sm text-muted">
+                Choose items you have, or browse accessible parks.
               </p>
             </div>
           </div>
 
           {totalWasteSelected > 0 && (
-            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
+            <span className="rounded-full border border-primary/25 bg-light-green px-3 py-1 text-xs font-medium text-primary">
               {totalWasteSelected} selected
             </span>
           )}
         </div>
 
-        {/* Service type filter pills */}
         <div
           className="flex flex-wrap gap-2"
           role="group"
@@ -258,10 +270,10 @@ export function RequirementsPanel({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleCategoryChange(opt.value)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
+                className={`min-h-[40px] rounded-full border px-4 py-2 text-sm font-medium transition ${
                   active
-                    ? "bg-emerald-800 text-white shadow-xs"
-                    : "bg-stone-100 text-stone-700 hover:bg-emerald-50 hover:text-emerald-900"
+                    ? "border-primary bg-primary text-surface"
+                    : "border-border-soft bg-canvas text-ink hover:border-secondary hover:bg-light-green"
                 }`}
               >
                 {opt.label}
@@ -271,7 +283,7 @@ export function RequirementsPanel({
         </div>
 
         {form.category === "park" && (
-          <div className="rounded-2xl bg-emerald-50/70 px-4 py-3 text-sm text-emerald-900">
+          <div className="rounded-xl border border-primary/20 bg-light-green px-4 py-3 text-sm text-ink">
             We&apos;ll show accessible green parks matching your area, schedule,
             and accessibility needs.
           </div>
@@ -279,9 +291,11 @@ export function RequirementsPanel({
 
         {showRecyclables && (
           <fieldset className="flex flex-col gap-2.5">
-            <legend className="text-sm font-medium text-stone-800">
+            <legend className="text-sm font-medium text-ink">
               Recyclable waste{" "}
-              <span className="font-normal text-stone-500">(must-have)</span>
+              <span className="font-normal text-muted">
+                (required when selected)
+              </span>
             </legend>
             <div className="flex flex-wrap gap-2">
               {RECYCLABLE_MATERIALS.map((mat) => {
@@ -300,10 +314,10 @@ export function RequirementsPanel({
                         ),
                       })
                     }
-                    className={`rounded-full border px-3.5 py-2 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
+                    className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-sm transition ${
                       active
-                        ? "border-emerald-700 bg-emerald-700 font-medium text-white shadow-xs"
-                        : "border-stone-200 bg-white text-stone-700 hover:border-emerald-400 hover:bg-emerald-50/60"
+                        ? "border-primary bg-primary font-medium text-surface"
+                        : "border-border-soft bg-surface text-ink hover:border-secondary hover:bg-light-green"
                     }`}
                   >
                     {FRIENDLY_RECYCLABLE_LABELS[mat] ?? formatTokenLabel(mat)}
@@ -316,9 +330,11 @@ export function RequirementsPanel({
 
         {showOrganics && (
           <fieldset className="flex flex-col gap-2.5">
-            <legend className="text-sm font-medium text-stone-800">
+            <legend className="text-sm font-medium text-ink">
               Organic waste{" "}
-              <span className="font-normal text-stone-500">(must-have)</span>
+              <span className="font-normal text-muted">
+                (required when selected)
+              </span>
             </legend>
             <div className="flex flex-wrap gap-2">
               {ORGANIC_WASTE_CATEGORIES.map((mat) => {
@@ -337,10 +353,10 @@ export function RequirementsPanel({
                         ),
                       })
                     }
-                    className={`rounded-full border px-3.5 py-2 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
+                    className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-sm transition ${
                       active
-                        ? "border-emerald-700 bg-emerald-700 font-medium text-white shadow-xs"
-                        : "border-stone-200 bg-white text-stone-700 hover:border-emerald-400 hover:bg-emerald-50/60"
+                        ? "border-primary bg-primary font-medium text-surface"
+                        : "border-border-soft bg-surface text-ink hover:border-secondary hover:bg-light-green"
                     }`}
                   >
                     {FRIENDLY_ORGANIC_LABELS[mat] ?? formatTokenLabel(mat)}
@@ -352,26 +368,27 @@ export function RequirementsPanel({
         )}
       </section>
 
-      <hr className="border-stone-100" />
+      <hr className="border-border-soft" />
 
       {/* Section 3: When are you available? */}
       <section className="flex flex-col gap-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-light-green text-primary">
             <CalendarIcon className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-stone-900">
+            <h2 className="text-base font-semibold text-ink">
               3. When are you available?
             </h2>
-            <p className="text-sm text-stone-500">
-              These are preferences — we can suggest other open times if needed.
+            <p className="text-sm text-muted">
+              Optional preferences. You can make days or hours Critical under
+              More preferences.
             </p>
           </div>
         </div>
 
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-medium text-stone-700">
+          <legend className="text-sm font-medium text-ink">
             Preferred days
           </legend>
           <div className="flex flex-wrap gap-2">
@@ -388,10 +405,10 @@ export function RequirementsPanel({
                       preferredDays: toggleItem(form.preferredDays, day),
                     })
                   }
-                  className={`min-w-[3.4rem] rounded-xl border px-3 py-2 text-sm font-medium capitalize transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
+                  className={`min-h-[40px] min-w-[3.5rem] rounded-xl border px-3 py-2 text-sm font-medium capitalize transition ${
                     active
-                      ? "border-emerald-700 bg-emerald-700 text-white"
-                      : "border-stone-200 bg-white text-stone-700 hover:border-emerald-400 hover:bg-emerald-50/60"
+                      ? "border-primary bg-primary text-surface"
+                      : "border-border-soft bg-surface text-ink hover:border-secondary hover:bg-light-green"
                   }`}
                 >
                   {day.slice(0, 3)}
@@ -401,9 +418,9 @@ export function RequirementsPanel({
           </div>
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           <fieldset className="flex flex-col gap-2">
-            <legend className="text-sm font-medium text-stone-700">
+            <legend className="text-sm font-medium text-ink">
               Preferred time
             </legend>
             <div className="flex flex-wrap gap-2">
@@ -415,10 +432,10 @@ export function RequirementsPanel({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleTimePresetChange(preset.value)}
-                    className={`rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                    className={`min-h-[40px] rounded-xl border px-3 py-2 text-sm font-medium transition ${
                       active
-                        ? "border-emerald-700 bg-emerald-50 text-emerald-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:border-emerald-300"
+                        ? "border-primary bg-light-green text-primary"
+                        : "border-border-soft bg-surface text-ink hover:border-secondary"
                     }`}
                   >
                     {preset.label}
@@ -429,7 +446,7 @@ export function RequirementsPanel({
 
             {form.timePreset === "custom" && (
               <div className="mt-1 flex flex-wrap items-center gap-3">
-                <label className="flex items-center gap-2 text-sm text-stone-700">
+                <label className="flex items-center gap-2 text-sm text-ink">
                   <span>From</span>
                   <input
                     type="time"
@@ -437,10 +454,10 @@ export function RequirementsPanel({
                     onChange={(e) =>
                       onChange({ ...form, startTime: e.target.value })
                     }
-                    className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm text-stone-900"
+                    className="min-h-[40px] rounded-lg border border-border-soft bg-surface px-3 py-1.5 text-sm text-ink"
                   />
                 </label>
-                <label className="flex items-center gap-2 text-sm text-stone-700">
+                <label className="flex items-center gap-2 text-sm text-ink">
                   <span>To</span>
                   <input
                     type="time"
@@ -448,7 +465,7 @@ export function RequirementsPanel({
                     onChange={(e) =>
                       onChange({ ...form, endTime: e.target.value })
                     }
-                    className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm text-stone-900"
+                    className="min-h-[40px] rounded-lg border border-border-soft bg-surface px-3 py-1.5 text-sm text-ink"
                   />
                 </label>
               </div>
@@ -456,7 +473,7 @@ export function RequirementsPanel({
           </fieldset>
 
           <fieldset className="flex flex-col gap-2">
-            <legend className="text-sm font-medium text-stone-700">
+            <legend className="text-sm font-medium text-ink">
               How often would you like to visit?
             </legend>
             <div className="grid grid-cols-2 gap-2">
@@ -473,10 +490,10 @@ export function RequirementsPanel({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onChange({ ...form, cadence })}
-                    className={`rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
+                    className={`min-h-[42px] rounded-xl border px-3 py-2 text-sm font-medium transition ${
                       active
-                        ? "border-emerald-700 bg-emerald-50 text-emerald-900"
-                        : "border-stone-200 bg-white text-stone-700 hover:border-emerald-300"
+                        ? "border-primary bg-light-green text-primary"
+                        : "border-border-soft bg-surface text-ink hover:border-secondary"
                     }`}
                   >
                     {label}
@@ -488,28 +505,28 @@ export function RequirementsPanel({
         </div>
       </section>
 
-      <hr className="border-stone-100" />
+      <hr className="border-border-soft" />
 
       {/* Section 4: Accessibility requirements */}
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-light-green text-primary">
               <AccessibilityIcon className="h-4 w-4" />
             </span>
             <div>
-              <h2 className="text-base font-semibold text-stone-900">
+              <h2 className="text-base font-semibold text-ink">
                 4. Any accessibility requirements?
               </h2>
-              <p className="text-sm text-stone-500">
+              <p className="text-sm text-muted">
                 {form.priorities.accessibility === "critical"
-                  ? "Marked as Critical — checked options are mandatory and never skipped."
-                  : `Marked as ${form.priorities.accessibility} — influences ranking without hiding other options.`}
+                  ? "Critical priority — checked options are mandatory and unverified locations are excluded."
+                  : `${formatTokenLabel(form.priorities.accessibility)} priority — influences ranking without hiding other locations.`}
               </p>
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-xs font-medium text-stone-600">
+          <label className="flex items-center gap-2 text-xs font-medium text-ink">
             <span>Priority</span>
             <select
               aria-label="Accessibility priority"
@@ -523,7 +540,7 @@ export function RequirementsPanel({
                   },
                 })
               }
-              className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs capitalize text-stone-900"
+              className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-semibold capitalize ${getPrioritySelectBorder(form.priorities.accessibility)}`}
             >
               {PRIORITY_LEVELS.map((level) => (
                 <option key={level} value={level}>
@@ -540,10 +557,10 @@ export function RequirementsPanel({
             return (
               <label
                 key={key}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
+                className={`flex min-h-[46px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-sm transition ${
                   checked
-                    ? "border-emerald-600 bg-emerald-50/70 font-medium text-emerald-950"
-                    : "border-stone-200 bg-white text-stone-700 hover:border-emerald-300"
+                    ? "border-primary bg-light-green font-medium text-ink"
+                    : "border-border-soft bg-surface text-ink hover:border-secondary"
                 }`}
               >
                 <input
@@ -552,7 +569,7 @@ export function RequirementsPanel({
                   onChange={(e) =>
                     onChange({ ...form, [key]: e.target.checked })
                   }
-                  className="h-4 w-4 rounded border-stone-300 accent-emerald-700"
+                  className="h-4 w-4 rounded border-border-soft accent-primary"
                 />
                 <span>{label}</span>
               </label>
@@ -562,24 +579,24 @@ export function RequirementsPanel({
       </section>
 
       {/* Expandable More preferences */}
-      <div className="rounded-2xl border border-stone-200 bg-stone-50/60">
+      <div className="rounded-xl border border-border-soft bg-canvas">
         <button
           type="button"
           onClick={() => setShowMorePrefs((prev) => !prev)}
           aria-expanded={showMorePrefs}
-          className="flex w-full items-center justify-between px-4 py-3 text-sm font-medium text-stone-700 transition hover:text-emerald-900"
+          className="flex min-h-[46px] w-full items-center justify-between px-4 py-3 text-sm font-medium text-ink transition hover:text-primary"
         >
-          <span>More preferences</span>
+          <span>More preferences &amp; priority levels</span>
           <ChevronDownIcon
-            className={`h-4 w-4 transition-transform ${
+            className={`h-4 w-4 text-muted transition-transform ${
               showMorePrefs ? "rotate-180" : ""
             }`}
           />
         </button>
 
         {showMorePrefs && (
-          <div className="flex flex-col gap-4 border-t border-stone-200 px-4 py-4">
-            <label className="flex cursor-pointer items-start gap-3 text-sm text-stone-700">
+          <div className="flex flex-col gap-5 border-t border-border-soft px-4 py-5">
+            <label className="flex cursor-pointer items-start gap-3 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={form.allowNearbyLocalities}
@@ -589,25 +606,25 @@ export function RequirementsPanel({
                     allowNearbyLocalities: e.target.checked,
                   })
                 }
-                className="mt-0.5 h-4 w-4 rounded border-stone-300 accent-emerald-700"
+                className="mt-1 h-4 w-4 rounded border-border-soft accent-primary"
               />
               <span>
-                <span className="font-medium text-stone-900">
+                <span className="font-medium text-ink">
                   Show nearby areas if my area has no exact match
                 </span>
-                <span className="block text-xs text-stone-500">
-                  When enabled, we&apos;ll suggest adjacent Visakhapatnam
-                  localities that still meet all your must-have requirements.
+                <span className="block text-xs text-muted">
+                  Suggests adjacent Visakhapatnam localities that still meet all
+                  your Critical requirements.
                 </span>
               </span>
             </label>
 
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-stone-800">
-                Additional supported preferences
+              <span className="text-sm font-medium text-ink">
+                Additional supported preferences (optional)
               </span>
               <div className="grid gap-2 sm:grid-cols-3">
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-stone-700">
+                <label className="flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-border-soft bg-surface px-3 py-2 text-xs text-ink">
                   <input
                     type="checkbox"
                     checked={form.preferStaffedService}
@@ -617,11 +634,11 @@ export function RequirementsPanel({
                         preferStaffedService: e.target.checked,
                       })
                     }
-                    className="h-4 w-4 rounded border-stone-300 accent-emerald-700"
+                    className="h-4 w-4 rounded border-border-soft accent-primary"
                   />
                   <span>Staffed / assisted</span>
                 </label>
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-stone-700">
+                <label className="flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-border-soft bg-surface px-3 py-2 text-xs text-ink">
                   <input
                     type="checkbox"
                     checked={form.preferBulkDropOff}
@@ -631,11 +648,11 @@ export function RequirementsPanel({
                         preferBulkDropOff: e.target.checked,
                       })
                     }
-                    className="h-4 w-4 rounded border-stone-300 accent-emerald-700"
+                    className="h-4 w-4 rounded border-border-soft accent-primary"
                   />
                   <span>Bulk drop-off (recycling)</span>
                 </label>
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-stone-700">
+                <label className="flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-border-soft bg-surface px-3 py-2 text-xs text-ink">
                   <input
                     type="checkbox"
                     checked={form.preferShadedAreas}
@@ -645,7 +662,7 @@ export function RequirementsPanel({
                         preferShadedAreas: e.target.checked,
                       })
                     }
-                    className="h-4 w-4 rounded border-stone-300 accent-emerald-700"
+                    className="h-4 w-4 rounded border-border-soft accent-primary"
                   />
                   <span>Shaded areas (parks)</span>
                 </label>
@@ -653,14 +670,14 @@ export function RequirementsPanel({
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-stone-800">
+              <span className="text-sm font-medium text-ink">
                 Priority levels
               </span>
-              <p className="text-xs text-stone-500">
-                Critical excludes conflicting locations. High, Medium, and
-                Flexible adjust ranking order.
+              <p className="text-xs text-muted">
+                Critical excludes non-matching options. High, Medium, and
+                Flexible control how eligible options are ranked.
               </p>
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {(
                   [
                     ["waste", "Waste match"],
@@ -671,38 +688,44 @@ export function RequirementsPanel({
                     ["distance", "Distance (simulated)"],
                     ["extras", "Other preferences"],
                   ] as const
-                ).map(([key, label]) => (
-                  <label
-                    key={key}
-                    className="flex flex-col gap-1 text-xs font-medium text-stone-700"
-                  >
-                    <span>{label}</span>
-                    <select
-                      value={form.priorities[key] ?? "medium"}
-                      onChange={(e) =>
-                        onChange({
-                          ...form,
-                          priorities: {
-                            ...form.priorities,
-                            [key]: e.target.value as PreferencePriority,
-                          },
-                        })
-                      }
-                      className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs capitalize text-stone-900"
+                ).map(([key, label]) => {
+                  const val = form.priorities[key] ?? "medium";
+                  return (
+                    <label
+                      key={key}
+                      className="flex flex-col gap-1 text-xs font-medium text-ink"
                     >
-                      {PRIORITY_LEVELS.map((level) => (
-                        <option key={level} value={level}>
-                          {level}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
+                      <span>{label}</span>
+                      <select
+                        value={val}
+                        onChange={(e) =>
+                          onChange({
+                            ...form,
+                            priorities: {
+                              ...form.priorities,
+                              [key]: e.target.value as PreferencePriority,
+                            },
+                          })
+                        }
+                        className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-semibold capitalize ${getPrioritySelectBorder(val)}`}
+                      >
+                        {PRIORITY_LEVELS.map((level) => (
+                          <option key={level} value={level}>
+                            {level}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="text-[11px] font-normal text-muted">
+                        {PRIORITY_HELP[val]}
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
             <label className="flex flex-col gap-1 text-sm sm:max-w-xs">
-              <span className="font-medium text-stone-800">
+              <span className="font-medium text-ink">
                 Max distance (km, simulated estimate)
               </span>
               <input
@@ -718,16 +741,16 @@ export function RequirementsPanel({
                   })
                 }
                 placeholder="Optional (e.g. 5)"
-                className="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
+                className="min-h-[42px] rounded-xl border border-border-soft bg-surface px-3.5 py-2 text-sm text-ink"
               />
-              <span className="text-[11px] text-stone-500">
-                Illustrative only. Acts as a hard limit when Distance priority
-                is set to Critical.
+              <span className="text-[11px] text-muted">
+                Illustrative only. Hard filter when Distance priority is
+                Critical.
               </span>
             </label>
 
             <label className="flex flex-col gap-1.5 text-sm">
-              <span className="font-medium text-stone-800">
+              <span className="font-medium text-ink">
                 Extra notes (optional)
               </span>
               <textarea
@@ -737,7 +760,7 @@ export function RequirementsPanel({
                   onChange({ ...form, userNotes: e.target.value })
                 }
                 placeholder="Anything else you'd like to keep in mind?"
-                className="resize-none rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
+                className="resize-none rounded-xl border border-border-soft bg-surface px-3.5 py-2.5 text-sm text-ink"
               />
             </label>
           </div>
@@ -747,9 +770,10 @@ export function RequirementsPanel({
       {validationError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+          className="flex items-start gap-2 rounded-xl border border-error/35 bg-error-bg px-4 py-3 text-sm text-error-ink"
         >
-          {validationError}
+          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-error" />
+          <span>{validationError}</span>
         </div>
       )}
 
@@ -758,12 +782,12 @@ export function RequirementsPanel({
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-6 py-4 text-base font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-base font-semibold text-surface transition hover:bg-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>
               <span
-                className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                className="h-5 w-5 animate-spin rounded-full border-2 border-surface/35 border-t-surface"
                 aria-hidden="true"
               />
               <span>Finding your green service options...</span>
@@ -778,7 +802,7 @@ export function RequirementsPanel({
             type="button"
             onClick={onLoadSample}
             disabled={loading}
-            className="font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-4 transition hover:text-emerald-950 disabled:opacity-50"
+            className="min-h-[36px] font-medium text-primary underline decoration-secondary/50 underline-offset-4 transition hover:text-primary-hover disabled:opacity-50"
           >
             Try an Example
           </button>
@@ -786,7 +810,7 @@ export function RequirementsPanel({
             type="button"
             onClick={onReset}
             disabled={loading}
-            className="text-stone-500 transition hover:text-stone-800 disabled:opacity-50"
+            className="min-h-[36px] text-muted transition hover:text-ink disabled:opacity-50"
           >
             Clear form
           </button>
