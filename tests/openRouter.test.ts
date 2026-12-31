@@ -397,22 +397,23 @@ describe("OpenRouter Provider Migration & Tool Calling", () => {
     });
   });
 
-  it("17. defaults to OpenRouter and preserves Groq rollback via explicit LLM_PROVIDER=groq", () => {
+  it("17. defaults to Groq (ignoring ambient OpenRouter key) and keeps OpenRouter optional via explicit LLM_PROVIDER=openrouter", () => {
     const defaultCfg = getActiveLlmConfig({
-      OPENROUTER_API_KEY: "sk-or-test",
+      GROQ_API_KEY: "gsk-test",
+      OPENROUTER_API_KEY: "sk-or-should-not-override",
     } as unknown as NodeJS.ProcessEnv);
-    expect(defaultCfg.provider).toBe("openrouter");
+    expect(defaultCfg.provider).toBe("groq");
     expect(defaultCfg.model).toBe("openai/gpt-oss-120b");
     expect(defaultCfg.configured).toBe(true);
-    expect(defaultCfg.modeLabel).toBe("OpenRouter AI Connected");
+    expect(defaultCfg.modeLabel).toBe("Groq AI Configured");
 
-    const rollbackCfg = getActiveLlmConfig({
-      LLM_PROVIDER: "groq",
-      GROQ_API_KEY: "gsk-test",
+    const optionalOrCfg = getActiveLlmConfig({
+      LLM_PROVIDER: "openrouter",
+      OPENROUTER_API_KEY: "sk-or-test",
     } as unknown as NodeJS.ProcessEnv);
-    expect(rollbackCfg.provider).toBe("groq");
-    expect(rollbackCfg.configured).toBe(true);
-    expect(rollbackCfg.modeLabel).toBe("AI Agent Connected");
+    expect(optionalOrCfg.provider).toBe("openrouter");
+    expect(optionalOrCfg.configured).toBe(true);
+    expect(optionalOrCfg.modeLabel).toBe("OpenRouter AI Configured");
   });
 
   it("18. reports provider status safely in /api/health without exposing secrets", async () => {
@@ -421,7 +422,13 @@ describe("OpenRouter Provider Migration & Tool Calling", () => {
     const data = await res.json();
     expect(data.status).toBe("ok");
     expect(data.dataset.totalRecords).toBe(50);
-    expect(["openrouter", "groq"]).toContain(data.llm.provider);
+    expect(data.dataset.categories).toEqual({
+      recycling_point: 30,
+      composting_hub: 10,
+      park: 10,
+    });
+    expect(data.llm.verified).toBe(false);
+    expect(["groq", "openrouter"]).toContain(data.llm.provider);
     expect(JSON.stringify(data)).not.toMatch(/sk-or-|gsk_|API_KEY/i);
   });
 });

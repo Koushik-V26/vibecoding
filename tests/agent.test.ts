@@ -2,7 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { POST as agentPost } from "@/app/api/agent/route";
 import { GET as healthGet } from "@/app/api/health/route";
 import { runGreenServicesAgent } from "@/lib/agent/agentOrchestrator";
-import type { GroqConfig } from "@/lib/agent/groqClient";
+import {
+  GroqClientError,
+  callGroqChatCompletions,
+  type GroqConfig,
+} from "@/lib/agent/groqClient";
 import type { AgentRequestPayload } from "@/types/agent";
 
 const MOCK_GROQ_CONFIG: GroqConfig = {
@@ -213,7 +217,7 @@ describe("AI Agent, Groq Tool Calling, and API Routes", () => {
     expect(mockFetch).toHaveBeenCalledTimes(3);
     expect(result.ok).toBe(true);
     expect(result.mode).toBe("ai_connected");
-    expect(result.modeLabel).toBe("AI Agent Connected");
+    expect(result.modeLabel).toBe("Groq AI Connected");
     expect(result.provider).toBe("groq");
     expect(result.model).toBe("openai/gpt-oss-120b");
 
@@ -377,5 +381,57 @@ describe("AI Agent, Groq Tool Calling, and API Routes", () => {
     expect(
       result.executionLog.some((e) => e.action === "select_alternative")
     ).toBe(true);
+  });
+
+  it("handles Groq HTTP 403, HTTP 5xx, timeout, and malformed JSON cleanly", async () => {
+    const fetch403 = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      makeJsonResponse({ error: { message: "Forbidden" } }, 403)
+    );
+    const res403 = await runGreenServicesAgent(SAMPLE_REQUEST, {
+      groqConfig: MOCK_GROQ_CONFIG,
+      fetchImpl: fetch403,
+    });
+    expect(res403.mode).toBe("local_demo");
+    expect(res403.connectionWarning).toMatch(/PERMISSION_ERROR/i);
+
+    const fetch500 = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      makeJsonResponse({ error: { message: "Server down" } }, 502)
+    );
+    const res500 = await runGreenServicesAgent(SAMPLE_REQUEST, {
+      groqConfig: MOCK_GROQ_CONFIG,
+      fetchImpl: fetch500,
+    });
+    expect(res500.mode).toBe("local_demo");
+    expect(res500.connectionWarning).toMatch(/PROVIDER_ERROR/i);
+
+    const abortErr = new Error("Aborted");
+    abortErr.name = "AbortError";
+    const fetchTimeout = vi.fn<typeof fetch>().mockRejectedValueOnce(abortErr);
+    await expect(
+      callGroqChatCompletions({
+        apiKey: MOCK_GROQ_CONFIG.apiKey!,
+        model: MOCK_GROQ_CONFIG.model,
+        messages: [{ role: "user", content: "Hi" }],
+        timeoutMs: 50,
+        fetchImpl: fetchTimeout,
+      })
+    ).rejects.toMatchObject<Partial<GroqClientError>>({ code: "TIMEOUT" });
+
+    const fetchMalformed = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      new Response("not-valid-json", {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    await expect(
+      callGroqChatCompletions({
+        apiKey: MOCK_GROQ_CONFIG.apiKey!,
+        model: MOCK_GROQ_CONFIG.model,
+        messages: [{ role: "user", content: "Hi" }],
+        fetchImpl: fetchMalformed,
+      })
+    ).rejects.toMatchObject<Partial<GroqClientError>>({
+      code: "INVALID_RESPONSE",
+    });
   });
 });

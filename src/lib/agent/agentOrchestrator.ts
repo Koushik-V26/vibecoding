@@ -293,6 +293,17 @@ function resolveRequestedProviderConfig(
   options: AgentOrchestratorOptions
 ): ActiveLlmConfig {
   if (options.llmConfig) return options.llmConfig;
+  if (options.groqConfig) {
+    return {
+      provider: options.groqConfig.provider,
+      apiKey: options.groqConfig.apiKey,
+      model: options.groqConfig.model,
+      configured: options.groqConfig.configured,
+      modeLabel: options.groqConfig.configured
+        ? "Groq AI Configured"
+        : "Local Demo Mode — AI not connected",
+    };
+  }
   if (options.openRouterConfig) {
     return {
       provider: "openrouter",
@@ -301,18 +312,7 @@ function resolveRequestedProviderConfig(
       configured: options.openRouterConfig.configured,
       appUrl: options.openRouterConfig.appUrl,
       modeLabel: options.openRouterConfig.configured
-        ? "OpenRouter AI Connected"
-        : "Local Demo Mode — AI not connected",
-    };
-  }
-  if (options.groqConfig) {
-    return {
-      provider: options.groqConfig.provider,
-      apiKey: options.groqConfig.apiKey,
-      model: options.groqConfig.model,
-      configured: options.groqConfig.configured,
-      modeLabel: options.groqConfig.configured
-        ? "AI Agent Connected"
+        ? "OpenRouter AI Configured"
         : "Local Demo Mode — AI not connected",
     };
   }
@@ -320,8 +320,8 @@ function resolveRequestedProviderConfig(
 }
 
 /**
- * Orchestrates the Green Services Assistant workflow using OpenRouter as the
- * primary provider (with Groq retained as explicit rollback via LLM_PROVIDER=groq)
+ * Orchestrates the Green Services Assistant workflow using Groq as the
+ * primary default provider (with OpenRouter retained optionally via LLM_PROVIDER=openrouter)
  * and deterministic Local Demo Mode as an honest fallback.
  */
 export async function runGreenServicesAgent(
@@ -745,7 +745,7 @@ export async function runGreenServicesAgent(
       mode: "ai_connected",
       modeLabel: isOpenRouter
         ? "OpenRouter AI Connected"
-        : "AI Agent Connected",
+        : "Groq AI Connected",
       provider: isOpenRouter ? "openrouter" : "groq",
       model: activeConfig.model,
       connectionWarning: warning,

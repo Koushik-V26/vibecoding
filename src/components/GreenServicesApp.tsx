@@ -367,9 +367,8 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
     setForm({ ...form, priorities: nextPriorities });
   }
 
-  const isAiConnected = response
-    ? response.mode === "ai_connected"
-    : initialHealth.aiConfigured;
+  const isAiConnected = Boolean(response && response.mode === "ai_connected");
+  const isAiConfigured = !response && initialHealth.aiConfigured;
   const statusShortLabel = response
     ? response.modeLabel
     : initialHealth.modeLabel;
@@ -399,7 +398,9 @@ export function GreenServicesApp({ initialHealth }: GreenServicesAppProps) {
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium ${
                 isAiConnected
                   ? "border-primary/25 bg-light-green text-primary"
-                  : "border-warning/35 bg-warning-bg text-warning-ink"
+                  : isAiConfigured
+                    ? "border-secondary/35 bg-surface text-ink"
+                    : "border-warning/35 bg-warning-bg text-warning-ink"
               }`}
               role="status"
             >

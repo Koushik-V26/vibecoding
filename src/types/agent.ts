@@ -38,8 +38,8 @@ export interface AgentResponsePayload {
   ok: boolean;
   mode: AgentMode;
   modeLabel:
+    | "Groq AI Connected"
     | "OpenRouter AI Connected"
-    | "AI Agent Connected"
     | "Local Demo Mode — AI not connected";
   provider: "openrouter" | "groq" | "local";
   model?: string;

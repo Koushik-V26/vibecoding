@@ -48,6 +48,7 @@ export function getGroqConfig(env: NodeJS.ProcessEnv = process.env): GroqConfig 
 export type GroqClientErrorCode =
   | "MISSING_API_KEY"
   | "AUTH_ERROR"
+  | "PERMISSION_ERROR"
   | "RATE_LIMIT"
   | "TIMEOUT"
   | "PROVIDER_ERROR"
@@ -192,11 +193,18 @@ export async function callGroqChatCompletions(
     }
 
     if (!response.ok) {
-      if (response.status === 401 || response.status === 403) {
+      if (response.status === 401) {
         throw new GroqClientError(
           "AUTH_ERROR",
           "Groq API authentication failed. Please verify GROQ_API_KEY on the server.",
-          response.status
+          401
+        );
+      }
+      if (response.status === 403) {
+        throw new GroqClientError(
+          "PERMISSION_ERROR",
+          "Groq API access was denied for this request or model. Showing verified local results instead.",
+          403
         );
       }
       if (response.status === 429) {
@@ -216,13 +224,28 @@ export async function callGroqChatCompletions(
       }
       throw new GroqClientError(
         "PROVIDER_ERROR",
-        `Groq API returned HTTP ${response.status}.`,
+        `Groq API returned HTTP ${response.status}. Showing verified local results instead.`,
         response.status
       );
     }
 
-    const data = (await response.json()) as Partial<GroqChatCompletionResponse>;
-    if (!Array.isArray(data.choices) || data.choices.length === 0 || !data.choices[0]?.message) {
+    let data: Partial<GroqChatCompletionResponse>;
+    try {
+      data = (await response.json()) as Partial<GroqChatCompletionResponse>;
+    } catch {
+      throw new GroqClientError(
+        "INVALID_RESPONSE",
+        "Groq API returned malformed JSON."
+      );
+    }
+
+    if (
+      !data ||
+      !Array.isArray(data.choices) ||
+      data.choices.length === 0 ||
+      !data.choices[0]?.message ||
+      data.choices[0].message.role !== "assistant"
+    ) {
       throw new GroqClientError(
         "INVALID_RESPONSE",
         "Groq API returned an unexpected response structure."

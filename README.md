@@ -90,22 +90,22 @@ npm install
 
 ## LLM Provider Configuration
 
-**OpenRouter** is the default primary AI provider (`openai/gpt-oss-120b`), with **Groq** retained temporarily as an explicit rollback (`LLM_PROVIDER=groq`).
+**Groq** is the default primary AI provider (`openai/gpt-oss-120b`, endpoint `https://api.groq.com/openai/v1/chat/completions`), with **OpenRouter** retained optionally when explicitly selected (`LLM_PROVIDER=openrouter`).
 
 Copy `.env.example` to `.env.local` and configure your key locally (never commit `.env.local`):
-
-```env
-LLM_PROVIDER=openrouter
-OPENROUTER_API_KEY=<your-openrouter-api-key>
-OPENROUTER_MODEL=openai/gpt-oss-120b
-```
-
-To temporarily roll back to Groq:
 
 ```env
 LLM_PROVIDER=groq
 GROQ_API_KEY=<your-groq-api-key>
 GROQ_MODEL=openai/gpt-oss-120b
+```
+
+Optional OpenRouter configuration (only active when explicitly requested):
+
+```env
+LLM_PROVIDER=openrouter
+OPENROUTER_API_KEY=<your-openrouter-api-key>
+OPENROUTER_MODEL=openai/gpt-oss-120b
 ```
 
 When no API key is configured or the provider is unavailable, the application safely falls back to **Local Demo Mode — AI not connected** using deterministic local tools.

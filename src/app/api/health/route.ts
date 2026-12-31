@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActiveLlmConfig } from "@/lib/agent/llmProvider";
-import { getGroqConfig } from "@/lib/agent/groqClient";
+import { getOpenRouterConfig } from "@/lib/agent/openRouterClient";
 import {
   getCategoryCounts,
   getGreenServices,
@@ -11,7 +11,11 @@ export async function GET() {
   try {
     const services = getGreenServices();
     const activeLlm = getActiveLlmConfig();
-    const groqRollback = getGroqConfig();
+    const openRouterOptional = getOpenRouterConfig();
+    const optionalProviders =
+      activeLlm.provider === "groq" && openRouterOptional.configured
+        ? ["openrouter"]
+        : [];
 
     return NextResponse.json(
       {
@@ -27,8 +31,9 @@ export async function GET() {
           provider: activeLlm.provider,
           model: activeLlm.model,
           configured: activeLlm.configured,
+          verified: false,
           modeLabel: activeLlm.modeLabel,
-          fallbackProviders: groqRollback.configured ? ["groq"] : [],
+          fallbackProviders: optionalProviders,
         },
       },
       {
