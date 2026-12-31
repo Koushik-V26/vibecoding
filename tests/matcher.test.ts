@@ -362,7 +362,7 @@ describe("Green Services Directory Matcher", () => {
     });
     expect(emptyValid.valid).toBe(true);
     expect(emptyValid.inputErrors).toEqual([]);
-    expect(emptyValid.recommendations).toHaveLength(35);
+    expect(emptyValid.recommendations).toHaveLength(50);
 
     const badTime = matchGreenServices({
       mandatory: {

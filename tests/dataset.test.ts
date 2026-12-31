@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import rawGreenServices from "@/data/green_services.json";
 import rawLocalityMap from "@/data/locality_map.json";
-import { LOCALITIES } from "@/types/services";
+import { LOCALITIES, RECYCLABLE_MATERIALS } from "@/types/services";
 import {
   GreenServiceSchema,
   OpeningHoursSchema,
@@ -54,18 +54,56 @@ describe("Green Services Dataset Validation (Phase 1)", () => {
     expect(result.valid).toBe(true);
   });
 
-  it("1. contains exactly 35 records", () => {
+  it("1. contains exactly 50 records", () => {
     expect(rawGreenServices).toHaveLength(EXPECTED_TOTAL_RECORDS);
     const services = getGreenServices();
-    expect(services).toHaveLength(35);
+    expect(services).toHaveLength(50);
   });
 
-  it("2. contains exactly 15 recycling points, 10 composting hubs, and 10 parks", () => {
+  it("2. contains exactly 30 recycling points, 10 composting hubs, and 10 parks", () => {
     const counts = getCategoryCounts(getGreenServices());
     expect(counts).toEqual(EXPECTED_CATEGORY_COUNTS);
-    expect(counts.recycling_point).toBe(15);
+    expect(counts.recycling_point).toBe(30);
     expect(counts.composting_hub).toBe(10);
     expect(counts.park).toBe(10);
+  });
+
+  it("2b. distributes exactly 5 recycling points to each of the 6 localities and covers all 12 recyclable materials in every locality", () => {
+    const services = getGreenServices();
+    const recyclingPoints = services.filter(
+      (s) => s.category === "recycling_point"
+    );
+
+    for (const locality of LOCALITIES) {
+      const localPoints = recyclingPoints.filter(
+        (s) => s.locality === locality
+      );
+      expect(localPoints).toHaveLength(5);
+
+      const coveredMaterials = new Set<string>();
+      for (const point of localPoints) {
+        for (const mat of point.acceptedMaterials) {
+          coveredMaterials.add(mat);
+        }
+      }
+      for (const mat of RECYCLABLE_MATERIALS) {
+        expect(coveredMaterials.has(mat)).toBe(true);
+      }
+    }
+  });
+
+  it("2c. includes all 15 new recycling IDs REC-016 through REC-030 marked synthetic and valid", () => {
+    const services = getGreenServices();
+    const byId = new Map(services.map((s) => [s.id, s]));
+    for (let num = 16; num <= 30; num++) {
+      const id = `REC-${String(num).padStart(3, "0")}`;
+      const record = byId.get(id);
+      expect(record).toBeDefined();
+      expect(record?.category).toBe("recycling_point");
+      expect(record?.isSynthetic).toBe(true);
+      expect(record?.syntheticLabel).toMatch(/synthetic|fictional/i);
+      expect(GreenServiceSchema.safeParse(record).success).toBe(true);
+    }
   });
 
   it("3. represents all six Visakhapatnam localities", () => {

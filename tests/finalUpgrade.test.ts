@@ -200,9 +200,9 @@ describe("Final Functional Upgrade: Priority Engine & Simulated Distances", () =
     for (const id of eligibleIds) {
       expect(excludedIds.has(id)).toBe(false);
     }
-    // Every recycling point in dataset is accounted for (eligible + excluded = 35 total).
+    // Every recycling point in dataset is accounted for (eligible + excluded = 50 total).
     expect(result.recommendations.length + result.excludedServices.length).toBe(
-      35
+      50
     );
     // More than 3 eligible alternatives exist and all are returned.
     expect(result.recommendations.length).toBeGreaterThan(3);
@@ -274,7 +274,7 @@ describe("Final Functional Upgrade: Priority Engine & Simulated Distances", () =
     expect(SIMULATED_DISTANCE_DISCLAIMER).toMatch(/not.*verified/i);
 
     const map = buildSimulatedDistanceMap("MVP Colony", realServices);
-    expect(Object.keys(map)).toHaveLength(35);
+    expect(Object.keys(map)).toHaveLength(50);
     const res = matchGreenServices(
       {
         mandatory: { category: "park" },

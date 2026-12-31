@@ -1109,5 +1109,469 @@
     "trailSurface": "paved",
     "familyFriendly": true,
     "entryFeeType": "nominal_fee"
+  },
+  {
+    "id": "REC-016",
+    "name": "Bayfront Glass & Carton Drop (Demo)",
+    "category": "recycling_point",
+    "locality": "MVP Colony",
+    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "description": "Fictional neighborhood self-service station accepting clean glass bottles, flattened cardboard, PET bottles, and beverage cans. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "08:30",
+      "closeTime": "17:30",
+      "notes": "Closed on Sundays."
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false,
+      "notes": "Flat curb entrance but compact bin bay without wheelchair turning space."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["glass", "cardboard", "plastic_pet", "aluminum_cans"],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Rinse glass jars and flatten cartons before depositing."
+  },
+  {
+    "id": "REC-017",
+    "name": "Sector Loop Paper & Can Bank (Demo)",
+    "category": "recycling_point",
+    "locality": "MVP Colony",
+    "nearbyAreas": ["Seethammadhara", "Dwaraka Nagar", "Madhurawada"],
+    "description": "Fictional hybrid collection booth for household paper, cardboard, rigid HDPE containers, steel cans, and clean textiles. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "openTime": "09:00",
+      "closeTime": "18:00",
+      "notes": "Closed on Mondays."
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": false,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Single low step up to intake counter."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["paper", "cardboard", "plastic_hdpe", "steel_cans", "textiles"],
+    "dropOffType": "hybrid",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Tie dry textiles in reusable cloth bags; bundle newspapers neatly."
+  },
+  {
+    "id": "REC-018",
+    "name": "Bulk Cardboard & Metal Yard (Demo)",
+    "category": "recycling_point",
+    "locality": "Seethammadhara",
+    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "description": "Fictional bulk-friendly recovery yard for corrugated cartons, metal scrap, beverage cans, and rigid HDPE plastics. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "07:30",
+      "closeTime": "17:30",
+      "notes": "Closed on Sundays."
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Wide level loading apron with assisted bulk intake."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["cardboard", "metal_scrap", "steel_cans", "aluminum_cans", "plastic_hdpe"],
+    "dropOffType": "hybrid",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": true,
+    "acceptedConditionNotes": "Break down large boxes flat before arrival."
+  },
+  {
+    "id": "REC-019",
+    "name": "Ridgeview Glass & Battery Kiosk (Demo)",
+    "category": "recycling_point",
+    "locality": "Seethammadhara",
+    "nearbyAreas": ["MVP Colony", "Dwaraka Nagar", "Madhurawada"],
+    "description": "Fictional weekday collection desk handling household glass, batteries, compact lamps, and small electronics. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "openTime": "10:00",
+      "closeTime": "18:30",
+      "notes": "Open weekdays only."
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": true,
+      "tactilePaving": true,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Barrier-free doorway with tactile entry path and seated-height counter."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["glass", "batteries", "e_waste", "bulbs_cfl"],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Tape battery terminals and keep glass lamps wrapped intact."
+  },
+  {
+    "id": "REC-020",
+    "name": "Textile Reuse Point (Demo)",
+    "category": "recycling_point",
+    "locality": "Madhurawada",
+    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "description": "Fictional staffed drop-off booth dedicated to clean reusable clothing, paper, and household cartons. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["wednesday", "thursday", "friday", "saturday", "sunday"],
+      "openTime": "09:00",
+      "closeTime": "17:00",
+      "notes": "Closed Mondays and Tuesdays."
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": true,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Wide ground-level entrance with seated handoff desk; no dedicated accessible parking."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["textiles", "paper", "cardboard"],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Clean, dry fabrics and wearable items preferred."
+  },
+  {
+    "id": "REC-021",
+    "name": "Northshore Metal & Lamp Drop (Demo)",
+    "category": "recycling_point",
+    "locality": "Madhurawada",
+    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Pendurthi"],
+    "description": "Fictional unstaffed deposit bay accepting household metal offcuts, cans, batteries, and compact fluorescent bulbs. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "08:00",
+      "closeTime": "18:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": true,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false,
+      "notes": "Level parking apron, but narrow lane between metal chutes limits wheelchair access."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["metal_scrap", "bulbs_cfl", "batteries", "steel_cans", "aluminum_cans"],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Keep bulbs intact in cardboard sleeves; no pressurized canisters."
+  },
+  {
+    "id": "REC-022",
+    "name": "Glass & Bottle Hub (Demo)",
+    "category": "recycling_point",
+    "locality": "Gajuwaka",
+    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "description": "Fictional fully accessible recycling counter adding glass bottle, clean paper, and rigid plastic recovery in Gajuwaka. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "08:00",
+      "closeTime": "18:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": true,
+      "accessibleRestroom": true,
+      "tactilePaving": true,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Full step-free bay with tactile paving from parking to intake desk."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["glass", "plastic_pet", "plastic_hdpe", "paper"],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": true,
+    "acceptedConditionNotes": "Rinse glass jars and plastic bottles prior to drop-off."
+  },
+  {
+    "id": "REC-023",
+    "name": "Harborline E-Waste & Lamp Station (Demo)",
+    "category": "recycling_point",
+    "locality": "Gajuwaka",
+    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "description": "Fictional weekday electronics, battery, bulb, and small metal scrap collection desk. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "openTime": "09:30",
+      "closeTime": "18:30",
+      "notes": "Closed Saturdays and Sundays."
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": true,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Step-free paved walkway with tactile guide strip to counter."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "metal_scrap"],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Wipe personal data from electronics before handoff."
+  },
+  {
+    "id": "REC-024",
+    "name": "Industrial Belt Textile & Carton Bin (Demo)",
+    "category": "recycling_point",
+    "locality": "Gajuwaka",
+    "nearbyAreas": ["Dwaraka Nagar", "Pendurthi"],
+    "description": "Fictional self-service dry-stream kiosk handling textiles, flattened cardboard, paper, and steel cans. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "openTime": "08:30",
+      "closeTime": "16:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": false,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false,
+      "notes": "Raised roadside platform without ramp access."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["textiles", "cardboard", "paper", "steel_cans"],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Dry textiles only; place inside closed bags."
+  },
+  {
+    "id": "REC-025",
+    "name": "Rigid Plastic & Metal Hub (Demo)",
+    "category": "recycling_point",
+    "locality": "Dwaraka Nagar",
+    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "description": "Fictional accessible bulk drop-off center expanding HDPE plastic, steel can, and metal scrap recycling in Dwaraka Nagar. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "08:00",
+      "closeTime": "19:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Flat drive-up drop-off lane with attendant unloading support."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["plastic_hdpe", "steel_cans", "metal_scrap", "aluminum_cans", "cardboard"],
+    "dropOffType": "hybrid",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": true,
+    "acceptedConditionNotes": "Separate clean cans from heavy metal scrap."
+  },
+  {
+    "id": "REC-026",
+    "name": "Battery & Lamp Locker (Demo)",
+    "category": "recycling_point",
+    "locality": "Dwaraka Nagar",
+    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "description": "Fictional daily self-service locker for household batteries, compact fluorescent lamps, and small e-waste accessories. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "openTime": "07:30",
+      "closeTime": "20:00",
+      "overrides": [
+        {
+          "days": ["sunday"],
+          "openTime": "10:00",
+          "closeTime": "15:00",
+          "label": "Sunday shorter window"
+        }
+      ]
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": true,
+      "seatingAvailable": false,
+      "assistanceAvailable": false,
+      "notes": "Low-height locker slots with tactile strip leading from sidewalk."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["batteries", "bulbs_cfl", "e_waste"],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Small household items only; protect exposed battery terminals."
+  },
+  {
+    "id": "REC-027",
+    "name": "Midtown Paper & Glass Corner (Demo)",
+    "category": "recycling_point",
+    "locality": "Dwaraka Nagar",
+    "nearbyAreas": ["MVP Colony", "Seethammadhara", "Gajuwaka"],
+    "description": "Fictional staffed drop-off booth welcoming clean office paper, glass containers, PET bottles, and dry textiles. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "09:00",
+      "closeTime": "17:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Flat entrance threshold but narrow interior aisle limits wheelchair turning."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["paper", "glass", "plastic_pet", "textiles"],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Bundle paper flat; keep glass unbroken."
+  },
+  {
+    "id": "REC-028",
+    "name": "Glass & Can Collection Point (Demo)",
+    "category": "recycling_point",
+    "locality": "Pendurthi",
+    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "description": "Fictional accessible hybrid station adding beverage glass and aluminum can collection in Pendurthi. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+      "openTime": "08:00",
+      "closeTime": "17:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Level concrete bay with low-height glass and can chutes."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["glass", "aluminum_cans", "plastic_pet", "cardboard"],
+    "dropOffType": "hybrid",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Crush aluminum cans lightly if convenient; rinse jars clean."
+  },
+  {
+    "id": "REC-029",
+    "name": "Valley Edge Battery & E-Waste Counter (Demo)",
+    "category": "recycling_point",
+    "locality": "Pendurthi",
+    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "description": "Fictional staffed drop-off desk handling obsolete small electronics, batteries, fluorescent bulbs, and metal scrap. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "openTime": "09:00",
+      "closeTime": "16:30"
+    },
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "stepFreeEntry": true,
+      "accessibleParking": false,
+      "accessibleRestroom": true,
+      "tactilePaving": false,
+      "seatingAvailable": true,
+      "assistanceAvailable": true,
+      "notes": "Wide step-free entry with staff assistance for small appliance drop-offs."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["e_waste", "batteries", "bulbs_cfl", "metal_scrap"],
+    "dropOffType": "staffed_counter",
+    "requiresSorting": false,
+    "bulkDropOffAvailable": false,
+    "acceptedConditionNotes": "Tape battery ends; avoid broken glass bulbs."
+  },
+  {
+    "id": "REC-030",
+    "name": "Outer Ring Textile & Dry-Paper Shed (Demo)",
+    "category": "recycling_point",
+    "locality": "Pendurthi",
+    "nearbyAreas": ["Madhurawada", "Gajuwaka"],
+    "description": "Fictional self-service dry-waste shed welcoming bulk paper bundles, cartons, HDPE containers, and clean textiles. Synthetic demonstration record.",
+    "operatingHours": {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "openTime": "08:30",
+      "closeTime": "17:00"
+    },
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "stepFreeEntry": false,
+      "accessibleParking": true,
+      "accessibleRestroom": false,
+      "tactilePaving": false,
+      "seatingAvailable": false,
+      "assistanceAvailable": false,
+      "notes": "Stepped concrete edge between parking zone and sorting shed."
+    },
+    "isSynthetic": true,
+    "syntheticLabel": "Synthetic dataset entry — fictional facility for demonstration purposes only.",
+    "acceptedMaterials": ["textiles", "paper", "cardboard", "plastic_hdpe"],
+    "dropOffType": "self_service_bin",
+    "requiresSorting": true,
+    "bulkDropOffAvailable": true,
+    "acceptedConditionNotes": "Dry, tied textile bags and flattened cartons only."
   }
 ]
